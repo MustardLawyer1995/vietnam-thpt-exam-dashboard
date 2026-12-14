@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import analysis  # noqa: E402
+import correlations  # noqa: E402
 import build_data  # noqa: E402
 import verify  # noqa: E402
 
@@ -27,6 +28,7 @@ OLD_COLS = ["Toan", "NguVan", "VatLy", "HoaHoc", "SinhHoc", "LichSu", "DiaLy", "
 NEW_COLS = ["Toan", "NguVan", "VatLy", "HoaHoc", "SinhHoc", "LichSu", "DiaLy", "KinhTePhapLuat",
             "TinHoc", "CongNgheCongNghiep", "CongNgheNongNghiep", "NgoaiNgu"]
 N = 4000
+RAW_DIR = [None]  # set by the fixture
 
 
 def make_year(rng, year, codes, cols, new_curriculum):
@@ -60,6 +62,7 @@ def built(tmp_path_factory):
     make_year(rng, 2024, OLD_CODES, OLD_COLS, False).to_csv(raw / "du_lieu_diem_thi_2024.csv", index=False)
     make_year(rng, 2025, OLD_CODES, NEW_COLS, True).to_csv(raw / "du-lieu-diem-thi-2025-ct2018.csv", index=False)
     make_year(rng, 2026, NEW_CODES, NEW_COLS, True).to_csv(raw / "du_lieu_diem_thi_2026.csv", index=False)
+    RAW_DIR[0] = raw
     code = build_data.main(["--data-dir", str(raw), "--out", str(out)])
     assert code == 0
     return out
@@ -136,3 +139,19 @@ def test_analysis_runs(built):
     assert a["ranking_stability"] and a["ranking_sensitivity"]
     for r in a["ranking_sensitivity"] + a["ranking_stability"]:
         assert -1 <= r["spearman"] <= 1
+
+
+def test_correlations(built):
+    assert correlations.main(["--data-dir", str(RAW_DIR[0]), "--out", str(built), "--min-pairs", "50"]) == 0
+    c = json.loads((built / "correlations.json").read_text(encoding="utf-8"))
+    assert set(c) == {"2024", "2025", "2026"}
+    for year in c.values():
+        k = len(year["keys"])
+        assert len(year["r"]) == k and len(year["n"]) == k
+        for i in range(k):
+            for j in range(k):
+                assert year["n"][i][j] == year["n"][j][i]
+                if year["r"][i][j] is not None:
+                    assert -1 <= year["r"][i][j] <= 1
+        text = json.dumps(year)
+        assert "SBD" not in text

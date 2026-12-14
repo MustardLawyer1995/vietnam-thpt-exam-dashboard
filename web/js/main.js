@@ -10,6 +10,7 @@ import { createHistogram } from "./histogram.js";
 import { createChoices } from "./choices.js";
 import { createDetail } from "./detail.js";
 import { createStory } from "./story.js";
+import { createCorrelations } from "./correlations.js";
 
 async function main() {
   let data;
@@ -83,6 +84,7 @@ async function main() {
     createChoices(data),
     createRank(data),
     createDetail(data),
+    createCorrelations(data),
   ];
   const renderAll = () => views.forEach((render) => render());
   subscribe(renderAll);

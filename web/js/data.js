@@ -5,12 +5,14 @@ export const NATIONAL = "VN";
 export const UNKNOWN = -1;
 
 export async function loadData(base = "data") {
-  const [summary, choices, meta, analysis] = await Promise.all([
+  const [summary, choices, meta, analysis, correlations] = await Promise.all([
     d3.json(`${base}/summary.json`),
     d3.json(`${base}/choices.json`),
     d3.json(`${base}/meta.json`),
     // Optional: written by analysis.py. The dashboard works without it.
     d3.json(`${base}/analysis.json`).catch(() => null),
+    // Optional: written by correlations.py.
+    d3.json(`${base}/correlations.json`).catch(() => null),
   ]);
   const years = Object.keys(meta.years).map(Number).sort((a, b) => a - b);
   const hists = Object.fromEntries(
@@ -30,6 +32,7 @@ export async function loadData(base = "data") {
   return {
     meta,
     analysis,
+    correlations,
     years,
     hists,
     choices,

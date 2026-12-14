@@ -95,6 +95,7 @@
       <div id="rank-table" class="table-view" hidden></div>
     </section>
 
+    <div class="side">
     <section class="card" aria-labelledby="detail-title">
       <div class="card-head">
         <h2 id="detail-title" class="card-title">Province profile</h2>
@@ -105,6 +106,19 @@
       <div id="detail" class="chart"></div>
       <div id="detail-table" class="table-view" hidden></div>
     </section>
+
+    <section class="card" aria-labelledby="corr-title">
+      <div class="card-head">
+        <h2 id="corr-title" class="card-title">How subjects go together</h2>
+        <button class="button ghost small table-toggle" data-view="corr" type="button">Table</button>
+      </div>
+      <p id="corr-subtitle" class="card-subtitle"></p>
+      <div id="corr-legend" class="legend"></div>
+      <div id="corr" class="chart"></div>
+      <p class="card-note">Each cell is the correlation between two subjects among candidates who sat both. Select a cell to switch the dashboard to that subject. Correlation describes candidates who chose both subjects, so it changes when the candidates choosing them change.</p>
+      <div id="corr-table" class="table-view" hidden></div>
+    </section>
+    </div>
   </main>
 
   <footer class="page-footer">

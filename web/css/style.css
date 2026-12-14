@@ -85,17 +85,18 @@ select {
 
 .grid { display: grid; grid-template-columns: minmax(250px, 300px) minmax(0, 1fr); gap: 16px; }
 .stack { display: grid; gap: 16px; align-content: start; }
-.grid > section:nth-of-type(2), .grid > section:nth-of-type(3) { grid-column: 1 / -1; }
+.side { display: grid; gap: 16px; align-content: start; }
+.grid > section:nth-of-type(2), .grid > .side { grid-column: 1 / -1; }
 @media (min-width: 1100px) {
   .grid { grid-template-columns: minmax(250px, 300px) minmax(0, 1fr) minmax(0, 1fr); }
   .card-map { grid-row: span 2; }
   .stack { grid-column: 2 / 4; grid-template-columns: 1fr 1fr; }
   .grid > section:nth-of-type(2) { grid-column: 2 / 3; }
-  .grid > section:nth-of-type(3) { grid-column: 3 / 4; align-self: start; }
+  .grid > .side { grid-column: 3 / 4; }
 }
 @media (max-width: 720px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
-  .grid > section:nth-of-type(2), .grid > section:nth-of-type(3) { grid-column: auto; }
+  .grid > section:nth-of-type(2), .grid > .side { grid-column: auto; }
   select { min-width: 160px; }
   .filters { position: static; }
   #map { max-width: 240px; margin: 0 auto; }
@@ -168,3 +169,11 @@ select {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* Subject correlation heatmap */
+.corr-cell { cursor: pointer; }
+.corr-cell:focus-visible { outline: none; }
+.corr-cell:focus-visible rect, .corr-cell.active rect { stroke: #191919; stroke-width: 2; }
+.corr-label { font-size: 11px; fill: #444444; }
+.corr-label.current { font-weight: 700; fill: #191919; }
+.corr-value { font-size: 10px; pointer-events: none; }

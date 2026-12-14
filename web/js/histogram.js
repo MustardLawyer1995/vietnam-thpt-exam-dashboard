@@ -51,9 +51,11 @@ export function createHistogram(data) {
     document.getElementById("hist-subtitle").textContent =
       `${label}, ${place}: share of candidates in each ${width}-point band` +
       (series.length ? ` (${series.map((s) => `${s.year}: ${d3.format(",")(s.total)} candidates`).join("; ")}).` : ".");
+    const meanOf = (year) => data.get(year, scope, state.subject)?.mean;
     setLegend("#hist-legend", series.map((s) => ({
       color: yearColor(s.year),
-      label: `${s.year} · ${data.curriculum(s.year) === "GDPT2018" ? "2018" : "2006"} curriculum`,
+      label: `${s.year} · ${data.curriculum(s.year) === "GDPT2018" ? "2018" : "2006"} curriculum` +
+        (meanOf(s.year) != null ? ` · mean ${d3.format(".2f")(meanOf(s.year))}` : ""),
     })));
 
     message.attr("hidden", series.length ? true : null).text(`No ${label} scores for ${place}.`);
@@ -96,6 +98,13 @@ export function createHistogram(data) {
         .attr("rx", Math.min(2, inner.bandwidth() / 2))
         .attr("fill", yearColor(s.year));
     }
+
+    // Dashed line at each year's mean (idea adapted from a Kaggle notebook that marks the
+    // mean on every score distribution); the value is in the legend, so no label collides.
+    svg.append("g").selectAll("line").data(series.filter((s) => meanOf(s.year) != null)).join("line")
+      .attr("x1", (s) => x(meanOf(s.year))).attr("x2", (s) => x(meanOf(s.year)))
+      .attr("y1", margin.top).attr("y2", height - margin.bottom)
+      .attr("stroke", (s) => yearColor(s.year)).attr("stroke-width", 2).attr("stroke-dasharray", "4 3");
 
     const brush = d3.brushX().extent([[margin.left, margin.top], [w - margin.right, height - margin.bottom]])
       .on("end", (event) => {

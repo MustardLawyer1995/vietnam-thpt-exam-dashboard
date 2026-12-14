@@ -2,7 +2,7 @@
 
 **Live dashboard:** <https://mustardlawyer1995.github.io/vietnam-thpt-exam-dashboard/> · **Report:** [report/report.md](report/report.md)
 
-A Python pipeline that turns candidate-level exam records (about 1 million rows per year) into small, verified JSON files, a robustness analysis, and an interactive D3 dashboard with five linked views.
+A Python pipeline that turns candidate-level exam records (about 1 million rows per year) into small, verified JSON files, a robustness analysis, and an interactive D3 dashboard with six linked views. Three analytical ideas (unusual provincial distributions, subject correlations, mean markers) were adapted from public Kaggle notebooks; see Section 3.4 of the report.
 
 **Scope:** 2024 is the last exam under the 2006 curriculum and serves as the "before the reform" baseline. 2025 and 2026 are the first two exams under the 2018 general-education curriculum (GDPT 2018). Use `--years` to change the scope, e.g. `--years 2017-2026`.
 
@@ -13,6 +13,7 @@ thpt-project/
 ├── build_data.py              # reads the yearly CSVs -> web/data/*.json
 ├── verify.py                  # independent checks on the output
 ├── analysis.py                # ranking sensitivity and stability, distribution shift, confidence intervals
+├── correlations.py            # correlation between subjects per year (aggregated; needs the raw files)
 ├── check_submission.py        # fails while the report still has unfinished parts
 ├── tests/test_pipeline.py     # pytest: whole pipeline on synthetic data
 ├── report/                    # report, user-test protocol, figures
@@ -40,8 +41,9 @@ thpt-project/
 3. `python build_data.py` (options: `--years 2025-2026`, `--include-ct2006`).
 4. `python verify.py` — it must report `0 FAIL`. One warning is expected until `official_reference.csv` is filled in.
 5. `python analysis.py` — writes `web/data/analysis.json` and `analysis_*.csv` (used by the ranking view and the report).
-6. `python -m pytest -q` — runs the 8 pipeline tests on synthetic data (no download needed).
-7. Before submitting: `python check_submission.py` lists anything in the report still marked `TO FILL`.
+6. `python correlations.py` — writes `web/data/correlations.json` for the subject-correlation heatmap.
+7. `python -m pytest -q` — runs the 9 pipeline tests on synthetic data (no download needed).
+8. Before submitting: `python check_submission.py` lists anything in the report still marked `TO FILL`.
 
 ## Dashboard (`web/`)
 
@@ -51,7 +53,7 @@ A static D3 v7 page (`web/index.html`, `web/css/`, `web/js/`) that reads only th
 
 - **Run locally:** `python -m http.server 8000 --directory web`, then open <http://localhost:8000>. Opening `index.html` directly from disk does not work, because browsers block `fetch` on `file://` URLs.
 - **Deploy:** publish the `web/` folder with GitHub Pages (for example with a workflow that uploads `web/` as the Pages artifact, or by copying it into `docs/` and choosing "Deploy from a branch → /docs").
-- **Views:** key findings (computed from the data at load time), a tile-grid map of the 34 provinces, score distributions by year, elective combinations, a province ranking and a province profile. All views share one state (year, subject, measure, province, score range, elective combination), which is mirrored in the URL so any view can be shared as a link. Every chart has a table view.
+- **Views:** key findings (computed from the data at load time), a tile-grid map of the 34 provinces, score distributions by year, elective combinations, a province ranking, a province profile and a subject-correlation heatmap. All views share one state (year, subject, measure, province, score range, elective combination), which is mirrored in the URL so any view can be shared as a link. Every chart has a table view.
 - **Code layout:** `state.js` (shared state and URL), `data.js` (loading and lookups), `measures.js` (what the map and ranking show; colour scales), `ui.js` (tooltip, tables, legends), one module per view, and `main.js` (filters and wiring).
 
 ## Output (`web/data/`)

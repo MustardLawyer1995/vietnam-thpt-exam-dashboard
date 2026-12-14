@@ -9,7 +9,7 @@
 
 ## Abstract
 
-In 2025 Vietnam's national high-school graduation exam (*kỳ thi tốt nghiệp THPT*) moved from the 2006 to the 2018 general-education curriculum. Students now sit Mathematics, Literature and two electives of their choice instead of fixed subject blocks. In the same year the country merged its 63 provinces into 34. We built a reproducible pipeline that turns about 3.4 million candidate-level records from 2024, 2025 and 2026 into verified aggregates, and an interactive D3 dashboard with five linked views to explore three questions: how score distributions changed, which electives students chose, and how provinces compare. The national Mathematics mean fell from 6.45 to 4.78 in the first new-curriculum exam, and the share of Mathematics scores below 5 rose from 17.5% to 56.4%. Biology lost 80% of its candidates once it became optional, and History + Geography became the most common pair of electives (26.3% in 2025, 22.9% in 2026). Provincial differences in Mathematics stayed large (about 2 points between the highest and the lowest province) and their order barely moved (Spearman ρ = 0.98 between 2025 and 2026). For elective subjects, by contrast, provincial rankings changed sharply across the curriculum change (Biology ρ = −0.21), a selection effect that makes naive year-to-year comparisons of electives misleading.
+In 2025 Vietnam's national high-school graduation exam (*kỳ thi tốt nghiệp THPT*) moved from the 2006 to the 2018 general-education curriculum. Students now sit Mathematics, Literature and two electives of their choice instead of fixed subject blocks. In the same year the country merged its 63 provinces into 34. We built a reproducible pipeline that turns about 3.4 million candidate-level records from 2024, 2025 and 2026 into verified aggregates, and an interactive D3 dashboard with six linked views to explore three questions: how score distributions changed, which electives students chose, and how provinces compare. The national Mathematics mean fell from 6.45 to 4.78 in the first new-curriculum exam, and the share of Mathematics scores below 5 rose from 17.5% to 56.4%. Biology lost 80% of its candidates once it became optional, and History + Geography became the most common pair of electives (26.3% in 2025, 22.9% in 2026). Provincial differences in Mathematics stayed large (about 2 points between the highest and the lowest province) and their order barely moved (Spearman ρ = 0.98 between 2025 and 2026). For elective subjects, by contrast, provincial rankings changed sharply across the curriculum change (Biology ρ = −0.21), a selection effect that makes naive year-to-year comparisons of electives misleading.
 
 ## 1. Introduction
 
@@ -101,11 +101,12 @@ All views read from one shared state (year, subject, measure, province, score ra
 
 | View | Data | Marks and channels | Interaction |
 |---|---|---|---|
-| **Province map** (tile grid) | One value per province: mean, median, difference from the national mean, share ≥ 8, share < 5, candidates; or the share in a brushed score range or choosing an elective pair | Equal squares placed roughly by geography; value → colour (sequential single-hue blue; diverging red–grey–blue for differences) | Hover highlights the province in every view; click selects it |
-| **Score distribution** | Share of candidates in each score band, per year | Grouped columns, one colour per year | Brush a score range → the map and ranking show the share of candidates in that range |
+| **Province map** (tile grid) | One value per province: mean, median, difference from the national mean, share ≥ 8, share < 5, candidates, distance of the province's whole distribution from the national one; or the share in a brushed score range or choosing an elective pair | Equal squares placed roughly by geography; value → colour (sequential single-hue blue; diverging red–grey–blue for differences) | Hover highlights the province in every view; click selects it |
+| **Score distribution** | Share of candidates in each score band, per year | Grouped columns, one colour per year; a dashed line at each year's mean (value in the legend) | Brush a score range → the map and ranking show the share of candidates in that range |
 | **Elective combinations** | Share choosing each pair, 2025 and 2026 (top 10) | Horizontal grouped bars | Click a pair → the map and ranking show where it was chosen |
 | **Province ranking** | Same values as the map, sorted | Horizontal bars; national reference line; labels only for the top, bottom and selected province | Hover and click as on the map; tooltip shows rank and 95% confidence interval |
 | **Province profile** | Selected province vs national mean for every subject | Dumbbell plot with the difference labelled | Updates with the selected province and year |
+| **How subjects go together** | Pearson correlation between every pair of subjects, among candidates who sat both | Lower-triangle heatmap, diverging red–grey–blue scale centred on 0 | Follows the selected year; selecting a cell switches the dashboard to that subject |
 
 Every chart has a *Table* button that shows the same numbers as a table, for screen-reader users and for anyone who wants exact values.
 
@@ -118,7 +119,19 @@ Every chart has a *Table* button that shows the same numbers as a table, for scr
 | Elective choices | (a) Sankey diagram from subjects to pairs; (b) 9 × 9 matrix; (c) ranked bars of pairs | **(c).** With about 36 possible pairs, a Sankey or matrix is mostly empty or unreadable; the ten most common pairs cover the large majority of candidates, and bars make 2025 vs 2026 easy to compare. |
 | Year comparison | (a) small multiples per year; (b) colour per year in the same chart | **(b)** for the distribution and choices, because the comparison between years is the point; the map shows one year at a time to keep the colour scale meaningful. |
 
-### 3.4 Colour
+### 3.4 Ideas adapted from Kaggle notebooks
+
+Before finalising the design we reviewed public Kaggle notebooks that analyse Vietnamese exam scores. They are static Python notebooks (seaborn/matplotlib), but three of their analytical ideas fitted our questions, and we adapted them as interactive features:
+
+| Idea in the notebook | Notebook | How we adapted it |
+|---|---|---|
+| Spotting a province whose score distribution looks abnormal (a spike near 9 in Hà Giang's 2018 Mathematics scores, later linked to score tampering) | Do Vuong, P., *[Visualization] Vietnam National High School* [9] | A map measure, *Unusual distribution*, that scores every province by the Wasserstein-1 distance between its distribution and the national one, so outliers can be found for any subject and year instead of by inspecting histograms one by one (F8) |
+| Scatter plots of Mathematics against Physics and against English; a correlation heatmap of all subjects | Do Vuong [9]; Prata, M., *Vietnam College Entrance Scores* [10] | The *How subjects go together* heatmap, computed from candidate-level data but published only as aggregates (one coefficient and count per pair and year), linked to the subject filter (F7) |
+| A dashed line at the mean on each score distribution | Prata [10] | One dashed line per year in the year's colour; the mean is written in the legend so that labels never collide |
+
+We did not reuse code from these notebooks: they work on other years and on raw candidate rows, while our views read only aggregated JSON.
+
+### 3.5 Colour
 
 - **Years** use three hues (teal 2024, orange 2025, blue 2026), checked with a palette validator for separation under common colour-vision deficiencies. Two of them are lighter than ideal against white, so every use is paired with a legend label, and every chart has a table view.
 - **Magnitude** (map, ranking) uses a single-hue light-to-dark blue scale; **differences from the national mean** use a diverging red–grey–blue scale with neutral grey at zero. We avoided rainbow scales.
@@ -126,7 +139,7 @@ Every chart has a *Table* button that shows the same numbers as a table, for scr
 
 ## 4. Implementation
 
-- **Pipeline:** Python 3 with pandas (`build_data.py`, `verify.py`, `analysis.py`). A full run on the three real files takes about one minute.
+- **Pipeline:** Python 3 with pandas (`build_data.py`, `verify.py`, `analysis.py`, `correlations.py`). A full run on the three real files takes about one minute.
 - **Dashboard:** static HTML, CSS and JavaScript modules with D3 v7; no build step and no server code. It loads about 4 MB of JSON.
 - **Code structure:** `state.js` (shared state, publish–subscribe, URL sync), `data.js` (loading and lookups), `measures.js` (what the map and ranking show, colour scales), `ui.js` (tooltip, legends, tables), one module per view, and `main.js` (filters and wiring). A view module exports one `render()` function that reads the state; it never calls another view directly.
 - **Deployment:** a GitHub Actions workflow publishes `web/` to GitHub Pages on every push to `main`.
@@ -191,6 +204,22 @@ For compulsory or widely taken subjects, provincial rankings barely moved from 2
 From 2025 to 2026 several national means moved by more than a point: Economics and law fell from 7.69 to 5.02 (share of 8 or more: 49.1% → 1.2%), Geography from 6.63 to 5.10, Physics from 6.99 to 5.56. Such swings across the whole country in one year are far larger than any provincial difference, which suggests that exam difficulty varied considerably between years. Comparing raw scores across years is therefore unreliable; comparisons within a year, or standardised as in F4, are safer.
 
 *Certainty:* high for the figures; the difficulty interpretation is an inference (the same students did not sit both exams).
+
+### F7. Under the new curriculum, scores in related subjects move together much more closely
+
+Among candidates who sat both subjects, the correlation between Physics and Chemistry rose from r = 0.39 in 2024 to 0.75 in 2025 (0.74 in 2026); between Mathematics and Biology from 0.30 to 0.74 (0.76); between Mathematics and Physics from 0.56 to 0.71 (0.73). Mathematics and Foreign language went the other way (0.57 → 0.48). In 2024, natural-science candidates sat Physics, Chemistry and Biology together; from 2025, candidates chose two electives, so those who sit Mathematics and Biology are a small, self-selected group (about 69,000), largely students aiming for medical schools.
+
+*Certainty:* the coefficients are exact for this data (each one quoted here rests on at least 44,000 candidates). The rise is most likely driven by selection (who sits both subjects changed), possibly reinforced by the new question formats; the data cannot separate the two.
+
+![Figure 6. Correlation between subjects, 2026.](figures/fig6_correlations.png)
+
+*Figure 6. Correlation between every pair of subjects in 2026. Empty cells: fewer than 500 candidates sat both subjects.*
+
+### F8. One province stands out in Literature: Vĩnh Long
+
+Ranking provinces by how far their whole score distribution lies from the national one picks out Vĩnh Long in Literature 2026 as the most unusual case of any subject and year (distance 1.50 points). Its mean was 5.00 against 6.50 nationally, 40.2% of its candidates scored below 5 (national 11.1%), and only 0.15% scored 8 or more (national 13.6%). The pattern predates the merger: in 2025 the former Vĩnh Long province (mean 5.98) was already far below the two provinces merged with it, Bến Tre (6.93) and Trà Vinh (7.36). In other subjects Vĩnh Long is below average but within the usual provincial range (Mathematics 5.13 against 5.65, 25th of 34; History 5.97 against 6.19, 24th), whereas in Literature it is last by a wide margin, 0.39 points below the next province (Sơn La, 5.39).
+
+*Certainty:* the figures are exact for this data. Literature is the only essay subject and is marked by provincial marking boards, so stricter marking is a plausible explanation, but we cannot verify it, and a data problem in the crawled records cannot be ruled out. We report it as an anomaly worth checking against official provincial results, not as a conclusion.
 
 ## 6. Evaluation
 
@@ -259,6 +288,8 @@ We used Claude (Anthropic) as a coding and writing assistant: to draft the data-
 6. Munzner, T. (2014). *Visualization Analysis and Design*. CRC Press.
 7. Nielsen, J. (1994). *10 Usability Heuristics for User Interface Design*. Nielsen Norman Group.
 8. Brooke, J. (1996). SUS: A "quick and dirty" usability scale. In *Usability Evaluation in Industry*, 189–194.
+9. Do Vuong, P. (2022). *[Visualization] Vietnam National High School* (Kaggle notebook). https://www.kaggle.com/code/phuc16102001/visualization-vietnam-national-high-school
+10. Prata, M. (2023). *Vietnam College Entrance Scores* (Kaggle notebook). https://www.kaggle.com/code/mpwolke/vietnam-college-entrance-scores
 
 ## Appendix A. Project workflow
 

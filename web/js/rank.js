@@ -51,7 +51,9 @@ export function createRank(data) {
       res.rows.length ? `${res.title}. Provinces sorted from highest to lowest.` : "";
     const rows = res.rows.filter((r) => r.value != null).sort((a, b) => d3.descending(a.value, b.value));
     message.attr("hidden", rows.length ? true : null).text(res.message ?? "No data for this selection.");
-    document.getElementById("rank-note").textContent = res.mode === "metric" ? robustnessNote(data, state) : "";
+    document.getElementById("rank-note").textContent =
+      res.mode === "metric" && !["shape", "n"].includes(state.metric) ? robustnessNote(data, state) : state.metric === "shape" && res.mode === "metric"
+        ? "Distance between the province's score distribution and the national one (Wasserstein-1, in score points): 0 means the same shape; a high value flags a shifted or unusually shaped distribution worth inspecting. Select a province to see its distribution." : "";
     // 95% confidence half-width of a provincial mean (normal approximation).
     const ciHalf = (code) => {
       const r = data.get(state.year, code, state.subject);

@@ -22,8 +22,36 @@ export const METRICS = {
     format: pct,
     get: (r) => r.pct_le1,
   },
+  // Idea adapted from a Kaggle notebook that spotted an unusual spike in one province's
+  // Mathematics scores (Ha Giang, 2018): how far is each province's whole score
+  // distribution from the national one? Wasserstein-1 distance, in score points.
+  shape: {
+    label: "Unusual distribution (distance from the national one)",
+    short: "Distance",
+    format: d3.format(".2f"),
+    fromHist: true,
+  },
   n: { label: "Candidates who sat the subject", short: "Candidates", format: d3.format(","), get: (r) => r.n },
 };
+
+// Wasserstein-1 distance between two score distributions given as [[score, count], ...]:
+// the area between their cumulative distribution functions.
+export function distributionDistance(a, b) {
+  if (!a || !b) return null;
+  const ta = d3.sum(a, (d) => d[1]);
+  const tb = d3.sum(b, (d) => d[1]);
+  if (!ta || !tb) return null;
+  const pa = new Map(a.map(([s, n]) => [s, n / ta]));
+  const pb = new Map(b.map(([s, n]) => [s, n / tb]));
+  const grid = [...new Set([...pa.keys(), ...pb.keys()])].sort((x, y) => x - y);
+  let ca = 0, cb = 0, dist = 0;
+  for (let i = 0; i < grid.length - 1; i++) {
+    ca += pa.get(grid[i]) ?? 0;
+    cb += pb.get(grid[i]) ?? 0;
+    dist += Math.abs(ca - cb) * (grid[i + 1] - grid[i]);
+  }
+  return dist;
+}
 
 function pct(v) {
   return `${d3.format(".1f")(v)}%`;
@@ -69,6 +97,16 @@ export function provinceValues(data, s) {
   }
 
   const m = METRICS[s.metric];
+  if (m.fromHist) {
+    const natHist = data.hist(s.year, s.subject);
+    const rows = data.provinces.map((p) => ({
+      code: p.code, name: p.name,
+      value: distributionDistance(data.hist(s.year, s.subject, p.code), natHist),
+      n: data.get(s.year, p.code, s.subject)?.n ?? 0,
+    }));
+    return { mode: "metric", title: `${m.label}: ${subjectLabel}, ${s.year} (score points)`, format: m.format,
+      diverging: false, national: null, rows };
+  }
   const nat = data.get(s.year, NATIONAL, s.subject);
   const rows = data.provinces.map((p) => {
     const r = data.get(s.year, p.code, s.subject);
