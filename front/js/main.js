@@ -1,6 +1,7 @@
 // Entry point: loads the data, restores the view from the URL, builds the filter bar
 // and the figures, and starts rendering.
 import { readUrl } from "./state.js";
+import { renderProject } from "./project.js";
 import { loadData } from "./data.js";
 import { METRICS } from "./config.js";
 import { createControls } from "./app/controls.js";
@@ -12,6 +13,7 @@ import {
 } from "./charts/index.js";
 
 async function main() {
+  renderProject();
   let data;
   try {
     data = await loadData();

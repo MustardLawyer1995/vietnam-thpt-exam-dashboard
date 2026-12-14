@@ -430,7 +430,7 @@ def cover(r: Report):
     logo.paragraph_format.space_after = Pt(30)
     logo.add_run().add_picture(str(FIG / "iu_logo.png"), width=Inches(2.35))
     for text in ("DATA SCIENCE AND DATA VISUALIZATION", "PROJECT REPORT",
-                 "Before and After the New Curriculum: Vietnam's High-School Graduation Exam, 2024–2026"):
+                 "Vietnam THPT Exam Score Dashboard, 2024–2026"):
         par = r.p(style="Cover Text")
         add_runs(par, text, bold=True)
     par = r.p(style="Cover Text")

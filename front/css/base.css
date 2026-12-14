@@ -27,6 +27,11 @@ body { margin: 0; }
 a { color: #1b64be; }
 
 .page-header h1 { margin: 0 0 4px; font-size: 26px; font-weight: 650; }
+.project-kicker { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: .02em; }
+.project-meta { margin: 0 0 6px; font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+.project-team { display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--text-primary); margin-bottom: 12px; }
+.meta-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text-secondary); margin-right: 6px; }
+.member-id { color: var(--text-secondary); }
 .subtitle { margin: 0 0 10px; color: var(--text-secondary); max-width: 860px; line-height: 1.45; }
 .about { max-width: 920px; font-size: 14px; color: var(--text-secondary); }
 .about summary { cursor: pointer; color: var(--text-primary); font-weight: 600; }

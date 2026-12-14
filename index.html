@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Before and After the New Curriculum: Vietnam's Graduation Exam, 2024–2026</title>
+  <title>Vietnam THPT Exam Score Dashboard, 2024–2026</title>
   <!-- Order is the cascade: keep it. -->
   <link rel="stylesheet" href="front/css/base.css">
   <link rel="stylesheet" href="front/css/layout.css">
@@ -14,8 +14,11 @@
 <body>
 <div class="viz-root">
   <header class="page-header">
-    <h1>Before and after the new curriculum</h1>
-    <p class="subtitle">Vietnam's national high-school graduation exam, 2024–2026: score distributions, subject choices and provincial differences for about 3.4 million candidates.</p>
+    <p id="project-course" class="project-kicker">Data Science and Data Visualization (IT138IU) · Final Project</p>
+    <h1 id="project-title">Vietnam THPT Exam Score Dashboard, 2024–2026</h1>
+    <p id="project-tagline" class="subtitle">How Vietnam's national high-school graduation exam changed with the 2018 curriculum: score distributions, elective choices and provincial differences for about 3.4 million candidates.</p>
+    <p id="project-school" class="project-meta">International University – VNU-HCM · School of Computer Science and Engineering</p>
+    <p id="project-team" class="project-meta project-team" hidden></p>
     <ol class="questions" aria-label="Research questions">
       <li><a href="#q1"><span class="q-tag">Q1</span> How did the score distributions change with the new curriculum?</a></li>
       <li><a href="#q2"><span class="q-tag">Q2</span> Which electives did candidates choose, and where?</a></li>
@@ -151,6 +154,7 @@
   </main>
 
   <footer class="page-footer">
+    <span id="footer-project"></span>
     Data: <a href="https://github.com/sdgedfegw/du-lieu-diem-thi">sdgedfegw/du-lieu-diem-thi</a> (MIT License).
     Figures are computed from crawled candidate-level records and may differ slightly from official Ministry of Education and Training statistics.
     Code, data pipeline and verification: <a href="https://github.com/MustardLawyer1995/vietnam-thpt-exam-dashboard">GitHub repository</a>.
