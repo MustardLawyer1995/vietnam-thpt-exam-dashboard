@@ -4,7 +4,7 @@
 
 An interactive dashboard of national graduation exam (THPT) scores for the 34 provinces of Vietnam, `2024` to `2026`, about 1.1 million candidates a year. 2024 is the last exam under the 2006 curriculum and serves as the "before the reform" baseline; 2025 and 2026 are the first two exams under the 2018 general-education curriculum (GDPT 2018). The 63 pre-merger provinces of 2024 and 2025 are merged into the 34 provinces created in 2025.
 
-**Live dashboard:** <https://mustardlawyer1995.github.io/vietnam-thpt-exam-dashboard/> · **Report:** [Final Report.pdf](Final%20Report.pdf) ([source](docs/final_report.md))
+**Live dashboard:** <https://mustardlawyer1995.github.io/vietnam-thpt-exam-dashboard/> · **Report:** [Final Report.pdf](Final%20Report.pdf) ([Word](Final%20Report.docx))
 
 ## How to run
 
@@ -42,21 +42,25 @@ pytest
 
 Part 1 runs steps 03 to 05 and `verify.py` on small synthetic files (no download needed); part 2 checks the committed files in `data/dashboard/`.
 
-### Report PDF
+### Report (Word and PDF)
 
-`Final Report.pdf` is built from `docs/final_report.md` with Microsoft Edge or Google Chrome in headless mode (no LaTeX needed):
+`Final Report.docx` is the report to fill in and submit. It follows the course's reference layout (Letter, Times New Roman 11 pt, eight chapters). Build it, and a PDF preview, with:
 
 ```bash
-python3 scripts/make_report_pdf.py
+python3 scripts/make_pipeline_figure.py     # Figure 5.1 (needs matplotlib)
+python3 scripts/make_report_docx.py --pdf   # --pdf needs LibreOffice
 ```
 
-Before submitting, `python3 scripts/check_submission.py` lists every dotted blank (`……`) still empty in the report.
+Fill every dotted blank (`……………`) in Word, then right-click the table of contents, the list of figures and the list of tables and choose *Update Field* > *Update entire table*, and export the PDF from Word (File > Save As > PDF). Rerunning the script overwrites the Word file, so fill it in only after the last rebuild.
+
+`docs/final_report.md` is the earlier Markdown draft (`scripts/make_report_pdf.py` prints it with Edge or Chrome); `python3 scripts/check_submission.py` lists the blanks still empty in it.
 
 ## Project layout
 
 ```text
 index.html          page
-Final Report.pdf    the report (built from docs/final_report.md)
+Final Report.docx   the report to fill in (built by scripts/make_report_docx.py)
+Final Report.pdf    PDF preview of the Word report
 front/              dashboard code (see front/README.md)
 scripts/            data pipeline, steps 01 to 05, plus verify.py, check_submission.py and make_report_pdf.py
 data/dashboard/     JSON and CSV files the dashboard reads
