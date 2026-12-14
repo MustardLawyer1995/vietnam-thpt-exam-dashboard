@@ -35,6 +35,8 @@ thpt-project/
 
 ## Dashboard (`web/`)
 
+**Live dashboard:** <https://mustardlawyer1995.github.io/vietnam-thpt-exam-dashboard/>
+
 A static D3 v7 page (`web/index.html`, `web/css/`, `web/js/`) that reads only the JSON files in `web/data/`.
 
 - **Run locally:** `python -m http.server 8000 --directory web`, then open <http://localhost:8000>. Opening `index.html` directly from disk does not work, because browsers block `fetch` on `file://` URLs.
