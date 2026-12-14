@@ -40,6 +40,8 @@ OUT_DOCX = C.ROOT / "Final Report.docx"
 OUT_PDF = C.ROOT / "Final Report.pdf"
 FIG = C.DOCS_DIR / "figures"
 BLANK = "……………"
+AUTHOR_NAME = "Trần Minh Quang"
+AUTHOR_ID = "ITITIU19192"
 FONT = "Times New Roman"
 MONO = "Courier New"
 HEADER_FILL = "E7E6E6"
@@ -441,7 +443,7 @@ def cover(r: Report):
     t.autofit = False
     set_table_borders(t)
     for i, values in enumerate([("No.", "Full name", "Student ID")] +
-                               [("1", BLANK, BLANK)]):
+                               [("1", AUTHOR_NAME, AUTHOR_ID)]):
         for c, value in enumerate(values):
             cell = t.rows[i].cells[c]
             cell.width = Inches((0.55, 3.25, 1.9)[c])
@@ -1161,7 +1163,7 @@ def chapter8(r: Report):
     r.p("The project was carried out by one student, who did every part of it: data collection and cleaning, "
         "the processing and verification pipeline, the dashboard design and code, deployment, and this report.")
     r.table("Table 8.1: Individual contributions", ["Member", "Student ID", "Main tasks", "Contribution (%)"],
-            [[BLANK, BLANK, "Data pipeline (scripts 01–05, verify.py, tests), dashboard design and front-end code, "
+            [[AUTHOR_NAME, AUTHOR_ID, "Data pipeline (scripts 01–05, verify.py, tests), dashboard design and front-end code, "
               "GitHub Pages deployment, report", "100"]], [1.9, 1.2, 2.4, 1.0],
             align=[None, None, None, "c"])
     r.h2("8.3 Future Work")

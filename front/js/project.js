@@ -14,7 +14,7 @@ export const PROJECT = {
   lecturer: "",   // e.g. "Dr. Nguyen Van A"
   // The author: { name: "Nguyen Van A", id: "ITITIU21001" }. Leave id empty to show the name only.
   // (A list, so that more members could be added; one entry is shown as "Author".)
-  members: [],
+  members: [{ name: "Trần Minh Quang", id: "ITITIU19192" }],
 };
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
