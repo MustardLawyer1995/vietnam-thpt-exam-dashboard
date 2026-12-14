@@ -8,7 +8,7 @@
 year,key,metric,value,tolerance,source
 2024,math,n,1045643,50,https://vietnamnet.vn/pho-diem-mon-toan-thi-tot-nghiep-thpt-nam-2024-2302219.html
 2024,math,mean,6.45,0.005,https://vietnamnet.vn/pho-diem-mon-toan-thi-tot-nghiep-thpt-nam-2024-2302219.html
-2025,math,n,1126172,50,https://vneconomy.vn/bo-giao-duc-va-dao-tao-cong-bo-pho-diem-ky-thi-tot-nghiep-thpt-2025.htm
-2025,math,mean,4.78,0.005,https://vneconomy.vn/bo-giao-duc-va-dao-tao-cong-bo-pho-diem-ky-thi-tot-nghiep-thpt-2025.htm
-2026,math,n,1192437,50,https://tuoitre.vn/pho-diem-thi-tot-nghiep-thpt-2026-khong-co-diem-10-mon-van-hon-4000-diem-10-mon-toan-100260701012141468.htm
-2026,math,mean,5.65,0.005,https://tuoitre.vn/pho-diem-thi-tot-nghiep-thpt-2026-khong-co-diem-10-mon-van-hon-4000-diem-10-mon-toan-100260701012141468.htm
+2025,math,n,1126172,50,https://vneconomy.vn/bo-giao-duc-va-dao-tao-cong-bo-pho-diem-ky-thi-tot-nghiep-thpt-2025.html
+2025,math,mean,4.78,0.005,https://vneconomy.vn/bo-giao-duc-va-dao-tao-cong-bo-pho-diem-ky-thi-tot-nghiep-thpt-2025.html
+2026,math,n,1192437,50,https://tuoitre.vn/pho-diem-thi-tot-nghiep-thpt-2026-khong-co-diem-10-mon-van-hon-4000-diem-10-mon-toan-100260701012141468.html
+2026,math,mean,5.65,0.005,https://tuoitre.vn/pho-diem-thi-tot-nghiep-thpt-2026-khong-co-diem-10-mon-van-hon-4000-diem-10-mon-toan-100260701012141468.html
