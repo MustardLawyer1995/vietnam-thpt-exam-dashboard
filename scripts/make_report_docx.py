@@ -436,12 +436,12 @@ def cover(r: Report):
     par = r.p(style="Cover Text")
     par.paragraph_format.space_before = Pt(10)
     add_runs(par, "GROUP – MEMBER LIST", bold=True)
-    t = r.doc.add_table(rows=5, cols=3)
+    t = r.doc.add_table(rows=2, cols=3)
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
     t.autofit = False
     set_table_borders(t)
     for i, values in enumerate([("No.", "Full name", "Student ID")] +
-                               [(str(n), BLANK, BLANK) for n in range(1, 5)]):
+                               [("1", BLANK, BLANK)]):
         for c, value in enumerate(values):
             cell = t.rows[i].cells[c]
             cell.width = Inches((0.55, 3.25, 1.9)[c])
@@ -945,7 +945,7 @@ def chapter5(r: Report):
          "Interaction behaviour is easier to check by hand than to unit-test"],
         ["Deployment", "GitHub Actions, GitHub Pages", "—", "Publishes the site on every push to main"],
         ["Tooling", f"Git and GitHub, Claude (Anthropic) as coding and writing assistant; {BLANK}", "—",
-         "Team workflow"],
+         "Version control and coding assistance"],
     ], [1.15, 2.05, 1.2, 2.1])
     r.h2("5.3 Key Processing Logic")
     r.numbered([
@@ -1158,8 +1158,11 @@ def chapter8(r: Report):
         "change (Biology ρ = −0.21), a selection effect that makes naive year-to-year comparisons of electives "
         "misleading.")
     r.h2("8.2 Team Organization and Contributions")
+    r.p("The project was carried out by one student, who did every part of it: data collection and cleaning, "
+        "the processing and verification pipeline, the dashboard design and code, deployment, and this report.")
     r.table("Table 8.1: Individual contributions", ["Member", "Student ID", "Main tasks", "Contribution (%)"],
-            [[BLANK, BLANK, BLANK, BLANK] for _ in range(4)], [1.9, 1.2, 2.4, 1.0],
+            [[BLANK, BLANK, "Data pipeline (scripts 01–05, verify.py, tests), dashboard design and front-end code, "
+              "GitHub Pages deployment, report", "100"]], [1.9, 1.2, 2.4, 1.0],
             align=[None, None, None, "c"])
     r.h2("8.3 Future Work")
     r.bullets([

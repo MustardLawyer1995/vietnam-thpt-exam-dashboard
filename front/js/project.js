@@ -12,7 +12,8 @@ export const PROJECT = {
   group: "",      // e.g. "Group 5"
   term: "",       // e.g. "Semester 1, 2026–2027"
   lecturer: "",   // e.g. "Dr. Nguyen Van A"
-  // One entry per member: { name: "Nguyen Van A", id: "ITITIU21001" }. Leave id empty to show the name only.
+  // The author: { name: "Nguyen Van A", id: "ITITIU21001" }. Leave id empty to show the name only.
+  // (A list, so that more members could be added; one entry is shown as "Author".)
   members: [],
 };
 
@@ -36,7 +37,8 @@ export function renderProject(p = PROJECT) {
     const people = p.members.filter((m) => m && m.name)
       .map((m) => `<span class="member">${esc(m.name)}${m.id ? ` <span class="member-id">(${esc(m.id)})</span>` : ""}</span>`);
     const parts = [];
-    if (people.length) parts.push(`<span class="meta-label">Team</span> ${people.join('<span class="sep"> · </span>')}`);
+    const label = people.length === 1 ? "Author" : "Team";
+    if (people.length) parts.push(`<span class="meta-label">${label}</span> ${people.join('<span class="sep"> · </span>')}`);
     if (p.lecturer) parts.push(`<span class="meta-label">Lecturer</span> ${esc(p.lecturer)}`);
     team.innerHTML = parts.map((x) => `<span class="meta-item">${x}</span>`).join("");
     team.hidden = !parts.length;
