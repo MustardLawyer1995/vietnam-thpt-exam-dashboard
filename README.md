@@ -1,6 +1,8 @@
-# Before and After the New Curriculum: Vietnam's High-School Graduation Exam, 2024–2026 (data pipeline)
+# Before and After the New Curriculum: Vietnam's High-School Graduation Exam, 2024–2026
 
-A Python pipeline that turns candidate-level exam records (about 1 million rows per year) into small JSON files for a D3 dashboard.
+**Live dashboard:** <https://mustardlawyer1995.github.io/vietnam-thpt-exam-dashboard/> · **Report:** [report/report.md](report/report.md)
+
+A Python pipeline that turns candidate-level exam records (about 1 million rows per year) into small, verified JSON files, a robustness analysis, and an interactive D3 dashboard with five linked views.
 
 **Scope:** 2024 is the last exam under the 2006 curriculum and serves as the "before the reform" baseline. 2025 and 2026 are the first two exams under the 2018 general-education curriculum (GDPT 2018). Use `--years` to change the scope, e.g. `--years 2017-2026`.
 
@@ -10,13 +12,18 @@ A Python pipeline that turns candidate-level exam records (about 1 million rows 
 thpt-project/
 ├── build_data.py              # reads the yearly CSVs -> web/data/*.json
 ├── verify.py                  # independent checks on the output
+├── analysis.py                # ranking sensitivity and stability, distribution shift, confidence intervals
+├── check_submission.py        # fails while the report still has unfinished parts
+├── tests/test_pipeline.py     # pytest: whole pipeline on synthetic data
+├── report/                    # report, user-test protocol, figures
+├── .github/workflows/pages.yml  # deploys web/ to GitHub Pages
 ├── official_reference.csv     # official Ministry figures, entered by the team, for cross-checking
 ├── requirements.txt
 ├── mapping/
 │   ├── province_codes_old63.csv   # 63 pre-merger province codes (+ former Hà Tây) -> new province code
 │   └── province_codes_new34.csv   # the 34 provinces after the 2025 merger
 ├── data/raw/                  # downloaded CSVs go here — NOT committed (see .gitignore)
-└── web/data/                  # output for D3
+└── web/                       # the dashboard (index.html, css/, js/) and its data (data/)
 ```
 
 ## How to run
@@ -32,6 +39,9 @@ thpt-project/
    Do not use the 2026 data from the TruongThuHa / duongtrongnguyen123 repositories: they carry no license, the author asks that the data not be republished, and the format differs (English cannot be separated from other foreign languages). Their published total of 1,200,202 candidates is only useful as a cross-check.
 3. `python build_data.py` (options: `--years 2025-2026`, `--include-ct2006`).
 4. `python verify.py` — it must report `0 FAIL`. One warning is expected until `official_reference.csv` is filled in.
+5. `python analysis.py` — writes `web/data/analysis.json` and `analysis_*.csv` (used by the ranking view and the report).
+6. `python -m pytest -q` — runs the 8 pipeline tests on synthetic data (no download needed).
+7. Before submitting: `python check_submission.py` lists anything in the report still marked `TO FILL`.
 
 ## Dashboard (`web/`)
 

@@ -1,0 +1,20 @@
+key,label,from,to,spearman,max_rise,max_rise_code,max_fall,max_fall_code,max_rise_name,max_fall_name
+biology,Biology,2024,2025,-0.2119,29,1,32,8,Hà Nội,Tuyên Quang
+biology,Biology,2025,2026,0.9135,12,38,8,75,Thanh Hóa,Đồng Nai
+chemistry,Chemistry,2024,2025,0.5083,31,1,18,14,Hà Nội,Sơn La
+chemistry,Chemistry,2025,2026,0.8759,15,8,14,20,Tuyên Quang,Lạng Sơn
+economics_law,Economics and law,2025,2026,0.9477,8,8,6,20,Tuyên Quang,Lạng Sơn
+english,English,2024,2025,0.4393,30,11,21,91,Điện Biên,An Giang
+english,English,2025,2026,0.8487,15,8,14,37,Tuyên Quang,Ninh Bình
+foreign_language,Foreign language (all),2024,2025,0.3742,30,11,20,91,Điện Biên,An Giang
+foreign_language,Foreign language (all),2025,2026,0.8487,16,8,13,37,Tuyên Quang,Ninh Bình
+geography,Geography,2024,2025,0.816,14,44,14,14,Quảng Trị,Sơn La
+geography,Geography,2025,2026,0.8982,12,8,9,86,Tuyên Quang,Vĩnh Long
+history,History,2024,2025,0.9264,9,44,8,4,Quảng Trị,Cao Bằng
+history,History,2025,2026,0.9227,14,8,6,11,Tuyên Quang,Điện Biên
+literature,Literature,2024,2025,0.8129,14,44,13,37,Quảng Trị,Ninh Bình
+literature,Literature,2025,2026,0.645,19,12,14,22,Lai Châu,Quảng Ninh
+math,Mathematics,2024,2025,0.9257,8,51,9,82,Quảng Ngãi,Đồng Tháp
+math,Mathematics,2025,2026,0.9777,4,22,4,38,Quảng Ninh,Thanh Hóa
+physics,Physics,2024,2025,0.8839,15,79,12,14,Hồ Chí Minh City,Sơn La
+physics,Physics,2025,2026,0.9514,10,14,5,68,Sơn La,Lâm Đồng

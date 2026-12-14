@@ -1,0 +1,91 @@
+year,key,label,compared_with,spearman,top5_overlap,bottom5_overlap
+2024,biology,Biology,median,0.9607,4,4
+2024,biology,Biology,pct_ge8,0.8827,4,4
+2024,biology,Biology,pct_lt5,0.9587,4,4
+2024,chemistry,Chemistry,median,0.969,5,3
+2024,chemistry,Chemistry,pct_ge8,0.8781,4,3
+2024,chemistry,Chemistry,pct_lt5,0.8714,4,4
+2024,civics,Civic education,median,0.975,5,4
+2024,civics,Civic education,pct_ge8,0.9988,5,5
+2024,civics,Civic education,pct_lt5,0.905,1,3
+2024,english,English,median,0.9795,5,5
+2024,english,English,pct_ge8,0.9398,4,3
+2024,english,English,pct_lt5,0.9783,4,5
+2024,foreign_language,Foreign language (all),median,0.983,5,5
+2024,foreign_language,Foreign language (all),pct_ge8,0.9291,4,3
+2024,foreign_language,Foreign language (all),pct_lt5,0.9762,4,5
+2024,geography,Geography,median,0.9669,5,5
+2024,geography,Geography,pct_ge8,0.9603,5,5
+2024,geography,Geography,pct_lt5,0.8934,2,4
+2024,history,History,median,0.9347,4,3
+2024,history,History,pct_ge8,0.8686,3,5
+2024,history,History,pct_lt5,0.9129,4,4
+2024,literature,Literature,median,0.9827,4,4
+2024,literature,Literature,pct_ge8,0.9756,5,4
+2024,literature,Literature,pct_lt5,0.8625,3,4
+2024,math,Mathematics,median,0.9831,4,4
+2024,math,Mathematics,pct_ge8,0.8836,4,5
+2024,math,Mathematics,pct_lt5,0.9615,3,5
+2024,physics,Physics,median,0.9798,5,4
+2024,physics,Physics,pct_ge8,0.9493,4,2
+2024,physics,Physics,pct_lt5,0.9187,5,5
+2025,biology,Biology,median,0.9823,4,5
+2025,biology,Biology,pct_ge8,0.8545,4,5
+2025,biology,Biology,pct_lt5,0.9273,5,5
+2025,chemistry,Chemistry,median,0.9886,5,4
+2025,chemistry,Chemistry,pct_ge8,0.9664,5,3
+2025,chemistry,Chemistry,pct_lt5,0.9832,3,4
+2025,economics_law,Economics and law,median,0.9517,2,4
+2025,economics_law,Economics and law,pct_ge8,0.9899,5,4
+2025,economics_law,Economics and law,pct_lt5,0.8979,3,4
+2025,english,English,median,0.9106,4,2
+2025,english,English,pct_ge8,0.8903,4,3
+2025,english,English,pct_lt5,0.9866,4,5
+2025,foreign_language,Foreign language (all),median,0.9182,3,1
+2025,foreign_language,Foreign language (all),pct_ge8,0.893,5,3
+2025,foreign_language,Foreign language (all),pct_lt5,0.9807,3,4
+2025,geography,Geography,median,0.9783,4,4
+2025,geography,Geography,pct_ge8,0.8729,4,3
+2025,geography,Geography,pct_lt5,0.934,4,4
+2025,history,History,median,0.9785,5,3
+2025,history,History,pct_ge8,0.8885,5,4
+2025,history,History,pct_lt5,0.9239,4,3
+2025,literature,Literature,median,0.976,4,3
+2025,literature,Literature,pct_ge8,0.9221,4,4
+2025,literature,Literature,pct_lt5,0.8635,3,4
+2025,math,Mathematics,median,0.9771,5,5
+2025,math,Mathematics,pct_ge8,0.8585,4,3
+2025,math,Mathematics,pct_lt5,0.9927,5,4
+2025,physics,Physics,median,0.9783,5,5
+2025,physics,Physics,pct_ge8,0.9661,4,4
+2025,physics,Physics,pct_lt5,0.8619,4,5
+2026,biology,Biology,median,0.9801,4,4
+2026,biology,Biology,pct_ge8,0.9477,4,4
+2026,biology,Biology,pct_lt5,0.9496,5,5
+2026,chemistry,Chemistry,median,0.9902,4,4
+2026,chemistry,Chemistry,pct_ge8,0.9542,5,4
+2026,chemistry,Chemistry,pct_lt5,0.9795,5,4
+2026,economics_law,Economics and law,median,0.9946,4,5
+2026,economics_law,Economics and law,pct_ge8,0.842,4,3
+2026,economics_law,Economics and law,pct_lt5,0.9957,5,5
+2026,english,English,median,0.9314,4,4
+2026,english,English,pct_ge8,0.8448,4,3
+2026,english,English,pct_lt5,0.982,5,4
+2026,foreign_language,Foreign language (all),median,0.9474,4,4
+2026,foreign_language,Foreign language (all),pct_ge8,0.8448,4,3
+2026,foreign_language,Foreign language (all),pct_lt5,0.9811,5,4
+2026,geography,Geography,median,0.9697,4,4
+2026,geography,Geography,pct_ge8,0.7128,4,1
+2026,geography,Geography,pct_lt5,0.9713,5,4
+2026,history,History,median,0.9798,4,4
+2026,history,History,pct_ge8,0.8665,4,2
+2026,history,History,pct_lt5,0.9346,4,4
+2026,literature,Literature,median,0.9831,5,5
+2026,literature,Literature,pct_ge8,0.8765,4,5
+2026,literature,Literature,pct_lt5,0.9059,3,4
+2026,math,Mathematics,median,0.9865,5,4
+2026,math,Mathematics,pct_ge8,0.9419,4,5
+2026,math,Mathematics,pct_lt5,0.9884,5,5
+2026,physics,Physics,median,0.9944,5,5
+2026,physics,Physics,pct_ge8,0.9276,4,3
+2026,physics,Physics,pct_lt5,0.9933,5,5

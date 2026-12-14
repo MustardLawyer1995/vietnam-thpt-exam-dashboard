@@ -9,6 +9,29 @@ const BLUE_SOFT = "#9dc8f7";
 const RED = "#ec4647";
 const RED_SOFT = "#f6b9b9";
 
+const MEASURE_NAME = { median: "the median", pct_ge8: "the share scoring 8 or more", pct_lt5: "the share below 5" };
+
+// One sentence on how much the ranking depends on the measure and on the year (analysis.py).
+function robustnessNote(data, s) {
+  const a = data.analysis;
+  if (!a) return "";
+  const sens = a.ranking_sensitivity.filter((r) => r.year === s.year && r.key === s.subject);
+  if (!sens.length) {
+    return "Some provinces have too few candidates in this subject for a reliable ranking; read small differences with care.";
+  }
+  const parts = sens.map((r) => `${MEASURE_NAME[r.compared_with]} (ρ = ${r.spearman.toFixed(2)})`);
+  const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0];
+  let note = `Robustness: ranking by the mean agrees with ranking by ${list}.`;
+  const stab = a.ranking_stability.find((r) => r.to === s.year && r.key === s.subject);
+  if (stab) {
+    note += ` Against ${stab.from}, the order of standardised scores has ρ = ${stab.spearman.toFixed(2)}`;
+    note += stab.spearman < 0.7
+      ? ", so the ranking changed a lot, largely because different students chose this subject."
+      : `; the largest move was ${stab.max_rise_name} (up ${stab.max_rise} places).`;
+  }
+  return note;
+}
+
 export function createRank(data) {
   const el = document.getElementById("rank");
   const rowH = 18;
@@ -28,12 +51,20 @@ export function createRank(data) {
       res.rows.length ? `${res.title}. Provinces sorted from highest to lowest.` : "";
     const rows = res.rows.filter((r) => r.value != null).sort((a, b) => d3.descending(a.value, b.value));
     message.attr("hidden", rows.length ? true : null).text(res.message ?? "No data for this selection.");
+    document.getElementById("rank-note").textContent = res.mode === "metric" ? robustnessNote(data, state) : "";
+    // 95% confidence half-width of a provincial mean (normal approximation).
+    const ciHalf = (code) => {
+      const r = data.get(state.year, code, state.subject);
+      return r && r.n > 1 ? (1.96 * r.std) / Math.sqrt(r.n) : null;
+    };
+    const showCi = res.mode === "metric" && (state.metric === "mean" || state.metric === "gap");
     svg.style("display", rows.length ? null : "none");
     renderTable(document.getElementById("rank-table"),
       [{ key: "rank", label: "Rank", num: true }, { key: "name", label: "Province" },
         { key: "value", label: "Value", num: true, format: res.format },
+        ...(showCi ? [{ key: "ci", label: "95% CI ±", num: true, format: d3.format(".2f") }] : []),
         { key: "n", label: "Candidates", num: true, format: d3.format(",") }],
-      rows.map((r, i) => ({ ...r, rank: i + 1 })));
+      rows.map((r, i) => ({ ...r, rank: i + 1, ci: showCi ? ciHalf(r.code) : null })));
     if (!rows.length) return;
 
     const width = Math.max(320, el.clientWidth);
@@ -102,6 +133,7 @@ export function createRank(data) {
       const i = rows.indexOf(d);
       let out = `<div class="tt-title">${escapeHtml(d.name)}</div>`;
       out += ttRow("Value", res.format(d.value));
+      if (showCi && ciHalf(d.code) != null) out += ttRow("95% CI", `± ${d3.format(".2f")(ciHalf(d.code))}`);
       out += ttRow("Rank", `${i + 1} of ${rows.length}`);
       if (res.national != null && !res.diverging) out += ttRow("National", res.format(res.national));
       if (d.n) out += ttRow("Candidates", d3.format(",")(d.n));

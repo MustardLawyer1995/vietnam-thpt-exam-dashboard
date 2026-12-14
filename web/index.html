@@ -18,6 +18,7 @@
         <li><strong>Two curricula:</strong> 2024 is the last exam under the 2006 curriculum. 2025 and 2026 follow the 2018 curriculum, with different subjects, question formats and two elective subjects. Differences between 2024 and later years show a shift in score distributions, not necessarily a change in student ability.</li>
         <li><strong>Provinces:</strong> 2024 and 2025 records use the 63 pre-merger province codes, merged here into the 34 provinces created in 2025. 2026 uses the 34 provinces directly.</li>
         <li><strong>Missing scores:</strong> a blank score means the candidate did not sit that subject; it is never counted as zero. Percentages refer to candidates who sat the subject.</li>
+        <li><strong>How sure are the rankings?</strong> Most provinces have thousands of candidates, so the 95% confidence interval of a provincial mean is narrow: about ±0.05 points or less for Mathematics, and at most about ±0.16 for an elective in a small province (shown in the ranking tooltip and table). Below the ranking, a note says how far the order changes with a different measure and from one year to the next. For elective subjects, a province's rank also depends on who chose the subject, which changed sharply in 2025.</li>
         <li><strong>The map is a tile grid:</strong> each province gets an equal-sized tile placed roughly where it lies, so large but sparsely populated provinces do not dominate the picture.</li>
       </ul>
     </details>
@@ -90,6 +91,7 @@
       </div>
       <p id="rank-subtitle" class="card-subtitle"></p>
       <div id="rank" class="chart"></div>
+      <p id="rank-note" class="card-note"></p>
       <div id="rank-table" class="table-view" hidden></div>
     </section>
 
@@ -108,6 +110,7 @@
   <footer class="page-footer">
     Data: <a href="https://github.com/sdgedfegw/du-lieu-diem-thi">sdgedfegw/du-lieu-diem-thi</a> (MIT License).
     Figures are computed from crawled candidate-level records and may differ slightly from official Ministry of Education and Training statistics.
+    Code, data pipeline and verification: <a href="https://github.com/MustardLawyer1995/vietnam-thpt-exam-dashboard">GitHub repository</a>.
   </footer>
 </div>
 <div id="tooltip" class="tooltip" role="status" hidden></div>
