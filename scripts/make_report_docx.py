@@ -946,8 +946,8 @@ def chapter5(r: Report):
         ["Testing", f"Manual browser testing ({BLANK}) at desktop and mobile widths", "—",
          "Interaction behaviour is easier to check by hand than to unit-test"],
         ["Deployment", "GitHub Actions, GitHub Pages", "—", "Publishes the site on every push to main"],
-        ["Tooling", f"Git and GitHub, Claude (Anthropic) as coding and writing assistant; {BLANK}", "—",
-         "Version control and coding assistance"],
+        ["Tooling", f"Git and GitHub; Claude (Anthropic) as coding and writing assistant (see Table 8.2); {BLANK}",
+         "—", "Version control; drafting of code and text under the author's direction"],
     ], [1.15, 2.05, 1.2, 2.1])
     r.h2("5.3 Key Processing Logic")
     r.numbered([
@@ -1160,12 +1160,44 @@ def chapter8(r: Report):
         "change (Biology ρ = −0.21), a selection effect that makes naive year-to-year comparisons of electives "
         "misleading.")
     r.h2("8.2 Team Organization and Contributions")
-    r.p("The project was carried out by one student, who did every part of it: data collection and cleaning, "
-        "the processing and verification pipeline, the dashboard design and code, deployment, and this report.")
+    r.p("The project was carried out by one student. An AI assistant, Claude (Anthropic), was used throughout the "
+        "project. The author set the direction and made the decisions: the topic and scope, the research questions "
+        "to keep, the reference structure to follow, and every revision requested. The AI drafted most of the code "
+        "and of this report under that direction. The author reviewed the results and takes responsibility for all "
+        "content. Table 8.2 shows, part by part, what the author did and what was done with AI assistance.")
     r.table("Table 8.1: Individual contributions", ["Member", "Student ID", "Main tasks", "Contribution (%)"],
-            [[AUTHOR_NAME, AUTHOR_ID, "Data pipeline (scripts 01–05, verify.py, tests), dashboard design and front-end code, "
-              "GitHub Pages deployment, report", "100"]], [1.9, 1.2, 2.4, 1.0],
+            [[AUTHOR_NAME, AUTHOR_ID, "All decisions on topic, scope, design and revisions; review and testing; "
+              "deployment; code and text drafted with AI assistance (Table 8.2)", "100"]], [1.9, 1.2, 2.4, 1.0],
             align=[None, None, None, "c"])
+    r.table("Table 8.2: Use of AI assistance", ["Part of the project", "Done by the author", "Done with AI assistance"], [
+        ["Topic and scope",
+         "Asked for a Vietnam-related topic with open data; chose the THPT exam topic; narrowed the period to "
+         "2024–2026 because the files of earlier years were too large; agreed to leave out a 2026 source without a licence",
+         "Proposed candidate topics and data sources; checked the licences; downloaded the three files and checked "
+         "their SHA-256 hashes"],
+        ["Research questions and design",
+         "Chose to follow the structure of a reference project from the class; asked for ideas from public Kaggle "
+         "notebooks (ideas only, no code); required the whole project to be in English",
+         "Drafted the three research questions, the chart types, the colour roles and the design rationale in Chapter 3"],
+        ["Data pipeline (scripts 01–05, verify.py)",
+         f"{BLANK}",
+         "Wrote the scripts, the province mapping and the 13 automated tests, and ran them on the real data"],
+        ["Dashboard (index.html, front/)",
+         "Requested the features and later revisions: grouping the views by research question, the project title "
+         "and the author information; reviewed the page in a browser",
+         "Wrote the HTML, CSS and JavaScript (D3) code and checked it in a headless browser at desktop and mobile widths"],
+        ["Deployment",
+         "Created the GitHub repository under the author's account and authorised publishing to GitHub Pages",
+         "Wrote the GitHub Actions workflow and pushed the commits"],
+        ["Report",
+         "Required the layout of the reference report; supplied the personal and course details; "
+         f"{BLANK}",
+         "Drafted the text, tables and figures, and wrote the script that builds this Word file"],
+        ["Verification",
+         f"{BLANK}",
+         "Ran verify.py (0 FAIL) and the test suite; compared the report's figures with the output files"],
+    ], [1.5, 2.6, 2.4])
+    r.p(f"Other AI tools used, and for what: {BLANK}")
     r.h2("8.3 Future Work")
     r.bullets([
         "Compare our figures with the Ministry's published score distributions for every subject and year, and add "
