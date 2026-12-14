@@ -55,7 +55,7 @@ front/              dashboard code (see front/README.md)
 scripts/            data pipeline, steps 01 to 05, plus verify.py and make_pipeline_figure.py
 data/dashboard/     JSON and CSV files the dashboard reads
 data/raw, clean, processed/   pipeline stages
-docs/               source notes, data reports and figures
+docs/               figures used in the report
 tests/              pipeline tests
 archive/            first single-script version of the pipeline, kept for reference
 ```
@@ -63,7 +63,7 @@ archive/            first single-script version of the pipeline, kept for refere
 | Step | Reads | Writes |
 |---|---|---|
 | `01_collect_data.py` | the source repository | `data/raw/*.csv` (git-ignored), `data/raw/collection_metadata.json` |
-| `02_inspect_raw.py` | `data/raw/` | `docs/data_inspection_summary.md` |
+| `02_inspect_raw.py` | `data/raw/` | `docs/data_inspection_summary.md` (local only; summarised in Table 2.4 of the report) |
 | `03_clean_merge.py` | `data/raw/` and the province tables in it | `data/processed/summary`, `choices`, `hist/<year>.json`, `meta.json`; `data/clean/cleaning_log.json` |
 | `04_process_stats.py` | `data/processed/`, and `data/raw/` for correlations | `data/processed/analysis*.{json,csv}`, `correlations.json` |
 | `05_export_dashboard.py` | `data/processed/` | `data/dashboard/` |
@@ -74,6 +74,6 @@ Shared paths, subject lists and thresholds live in `scripts/config.py`.
 
 Exam scores: [sdgedfegw/du-lieu-diem-thi](https://github.com/sdgedfegw/du-lieu-diem-thi) (MIT License), files `du_lieu_diem_thi_2024.csv`, `du-lieu-diem-thi-2025-ct2018.csv` and `du_lieu_diem_thi_2026.csv`. The raw files contain candidate numbers, so they are **not** in this repository; `scripts/01_collect_data.py` downloads them and checks their SHA-256 against the source. Every exported file is aggregated and contains no candidate number, name or date of birth.
 
-Province tables (`data/raw/province_codes_old63.csv`, `province_codes_new34.csv`): built by the team from the code list in the source README and the 2025 provincial merger. Notes on the source, the cleaning rules and the statistics are in `docs/`.
+Province tables (`data/raw/province_codes_old63.csv`, `province_codes_new34.csv`): built by the team from the code list in the source README and the 2025 provincial merger. The source, the cleaning rules and the statistics are described in Chapter 2 of the report.
 
 Three analytical ideas (unusual provincial distributions, subject correlations, mean markers) were adapted from public Kaggle notebooks; see Section 3.4 of the report.

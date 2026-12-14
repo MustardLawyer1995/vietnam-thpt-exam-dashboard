@@ -20,3 +20,5 @@ env/
 Thumbs.db
 desktop.ini
 ~$*
+# raw-file profile written by scripts/02_inspect_raw.py (summarised in the report, Table 2.4)
+docs/data_inspection_summary.md
