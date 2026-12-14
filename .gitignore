@@ -1,0 +1,4 @@
+# Raw candidate-level data (contains candidate numbers) - never push to GitHub
+data/raw/
+__pycache__/
+.venv/

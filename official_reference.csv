@@ -1,0 +1,8 @@
+# Official figures from the score distributions published by the Ministry of Education and Training each year.
+# Only enter numbers copied from an official source - never estimates.
+# key: English subject key (math, literature, foreign_language, english, physics, chemistry, biology,
+#      history, geography, civics, economics_law, informatics, tech_industrial, tech_agricultural)
+# metric: n | mean | median | pct_le1 | pct_lt5 | pct_ge8 | pct_10
+# tolerance: allowed difference (empty = 0.01, or 0 for n)
+# Example row (replace with real figures):  2024,math,mean,6.xx,0.01,https://moet.gov.vn/...
+year,key,metric,value,tolerance,source
