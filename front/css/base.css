@@ -1,0 +1,49 @@
+/* Tokens, type, header and buttons. Loaded first. */
+/* Colour roles (validated: year colours pass the categorical checks in light mode). */
+.viz-root {
+  color-scheme: light;
+  --surface-1: #ffffff;
+  --page: #f9f9f9;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11, 11, 11, 0.10);
+  --accent: #257de0;           /* categorical slot 1 */
+  --accent-soft: #cce3fd;
+  --year-2024: #00b894;        /* slot 3 */
+  --year-2025: #f47230;        /* slot 2 */
+  --year-2026: #257de0;        /* slot 1 */
+  --neutral-mid: #efefef;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text-primary);
+  background: var(--page);
+  min-height: 100vh;
+  padding: 24px clamp(12px, 3vw, 40px) 40px;
+  box-sizing: border-box;
+}
+*, *::before, *::after { box-sizing: inherit; }
+body { margin: 0; }
+a { color: #1b64be; }
+
+.page-header h1 { margin: 0 0 4px; font-size: 26px; font-weight: 650; }
+.subtitle { margin: 0 0 10px; color: var(--text-secondary); max-width: 860px; line-height: 1.45; }
+.about { max-width: 920px; font-size: 14px; color: var(--text-secondary); }
+.about summary { cursor: pointer; color: var(--text-primary); font-weight: 600; }
+.about ul { margin: 8px 0 0; padding-left: 20px; line-height: 1.5; }
+
+.section-title { font-size: 16px; margin: 22px 0 10px; font-weight: 650; }
+.hint { font-weight: 400; color: var(--text-secondary); font-size: 13px; margin-left: 6px; }
+
+.story-card:focus-visible, .button:focus-visible, select:focus-visible, .segmented button:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+
+.swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex: none; }
+
+.button {
+  font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--axis); background: var(--surface-1); color: var(--text-primary);
+}
+.button.ghost:hover { background: var(--page); }
+.button.small { font-size: 12px; padding: 3px 8px; }

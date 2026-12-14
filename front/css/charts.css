@@ -1,0 +1,59 @@
+/* Figure cards, legends, SVG chrome and per-chart marks. */
+.card {
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px 16px; min-width: 0;
+}
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.card-title { font-size: 15px; margin: 0; font-weight: 650; }
+.card-subtitle { margin: 4px 0 8px; font-size: 13px; color: var(--text-secondary); line-height: 1.4; min-height: 18px; }
+.card-note { margin: 8px 0 0; font-size: 12px; color: var(--text-secondary); line-height: 1.4; }
+.chart { width: 100%; position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.empty { padding: 28px 8px; text-align: center; color: var(--text-secondary); font-size: 14px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--text-secondary); margin: 2px 0 6px; align-items: center; }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.legend-line { width: 16px; height: 2px; display: inline-block; border-radius: 1px; }
+
+/* SVG chrome */
+.axis path, .axis line { stroke: var(--axis); }
+.axis text { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+.gridline line { stroke: var(--grid); }
+.gridline path { display: none; }
+.axis-title { fill: var(--text-secondary); font-size: 11px; }
+.label { fill: var(--text-primary); font-size: 12px; }
+.label.secondary { fill: var(--text-secondary); }
+.value-label { fill: var(--text-primary); font-size: 11px; font-variant-numeric: tabular-nums; }
+
+.tile { cursor: pointer; }
+.tile rect { stroke: var(--surface-1); stroke-width: 2px; }
+.tile.selected rect { stroke: var(--text-primary); stroke-width: 2.5px; }
+.tile.hovered rect { stroke: var(--text-secondary); }
+.tile text { font-size: 10px; pointer-events: none; font-weight: 600; }
+.tile:focus { outline: none; }
+.tile:focus-visible rect { stroke: var(--accent); stroke-width: 3px; }
+.tile.nodata rect { fill: #f2f2f2; }
+
+.bar-row { cursor: pointer; }
+.bar-row .row-bg { fill: transparent; }
+.bar-row:hover .row-bg, .bar-row.hovered .row-bg { fill: var(--page); }
+.bar-row.selected .row-bg { fill: var(--accent-soft); }
+.bar-row:focus { outline: none; }
+.bar-row:focus-visible .row-bg { stroke: var(--accent); stroke-width: 2px; }
+
+.brush .selection { fill: var(--accent); fill-opacity: .10; stroke: var(--accent); stroke-opacity: .6; }
+.crosshair { stroke: var(--text-secondary); stroke-width: 1px; }
+
+.table-view { margin-top: 10px; max-height: 360px; overflow: auto; border: 1px solid var(--border); border-radius: 6px; }
+.table-view table { border-collapse: collapse; width: 100%; font-size: 12px; }
+.table-view th, .table-view td { padding: 5px 8px; border-bottom: 1px solid var(--grid); text-align: left; }
+.table-view th { position: sticky; top: 0; background: var(--page); font-weight: 600; }
+.table-view td.num, .table-view th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Subject correlation heatmap */
+.corr-cell { cursor: pointer; }
+.corr-cell:focus-visible { outline: none; }
+.corr-cell:focus-visible rect, .corr-cell.active rect { stroke: #191919; stroke-width: 2; }
+.corr-label { font-size: 11px; fill: #444444; }
+.corr-label.current { font-weight: 700; fill: #191919; }
+.corr-value { font-size: 10px; pointer-events: none; }

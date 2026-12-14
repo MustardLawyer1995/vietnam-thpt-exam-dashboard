@@ -1,4 +1,5 @@
-# Publishes the static dashboard in web/ to GitHub Pages on every push to main.
+# Publishes the dashboard (index.html, front/, data/dashboard/) to GitHub Pages on every push to main.
+# Only those three paths are copied into the site: the pipeline, docs and data/raw are not published.
 name: Deploy dashboard to GitHub Pages
 
 on:
@@ -24,8 +25,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Collect the site files
+        run: |
+          mkdir -p _site/data
+          cp index.html _site/
+          cp -r front _site/front
+          cp -r data/dashboard _site/data/dashboard
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: web
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -1,0 +1,1509 @@
+{
+ "notes": [
+  "Rankings use the 34 new provinces and subjects with at least 300 candidates in every province.",
+  "Ranking stability compares standardised scores z = (province mean - national mean) / national sd.",
+  "Distribution shift uses the national score distribution; Wasserstein-1 is in score points.",
+  "ci_half is the half-width of a normal-approximation 95% confidence interval for a provincial mean."
+ ],
+ "ranking_sensitivity": [
+  {
+   "year": 2024,
+   "key": "biology",
+   "label": "Biology",
+   "compared_with": "median",
+   "spearman": 0.9607,
+   "top5_overlap": 4,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2024,
+   "key": "biology",
+   "label": "Biology",
+   "compared_with": "pct_ge8",
+   "spearman": 0.8827,
+   "top5_overlap": 4,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2024,
+   "key": "biology",
+   "label": "Biology",
+   "compared_with": "pct_lt5",
+   "spearman": 0.9587,
+   "top5_overlap": 4,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2024,
+   "key": "chemistry",
+   "label": "Chemistry",
+   "compared_with": "median",
+   "spearman": 0.969,
+   "top5_overlap": 5,
+   "bottom5_overlap": 3
+  },
+  {
+   "year": 2024,
+   "key": "chemistry",
+   "label": "Chemistry",
+   "compared_with": "pct_ge8",
+   "spearman": 0.8781,
+   "top5_overlap": 4,
+   "bottom5_overlap": 3
+  },
+  {
+   "year": 2024,
+   "key": "chemistry",
+   "label": "Chemistry",
+   "compared_with": "pct_lt5",
+   "spearman": 0.8714,
+   "top5_overlap": 4,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2024,
+   "key": "civics",
+   "label": "Civic education",
+   "compared_with": "median",
+   "spearman": 0.975,
+   "top5_overlap": 5,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2024,
+   "key": "civics",
+   "label": "Civic education",
+   "compared_with": "pct_ge8",
+   "spearman": 0.9988,
+   "top5_overlap": 5,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2024,
+   "key": "civics",
+   "label": "Civic education",
+   "compared_with": "pct_lt5",
+   "spearman": 0.905,
+   "top5_overlap": 1,
+   "bottom5_overlap": 3
+  },
+  {
+   "year": 2024,
+   "key": "english",
+   "label": "English",
+   "compared_with": "median",
+   "spearman": 0.9795,
+   "top5_overlap": 5,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2024,
+   "key": "english",
+   "label": "English",
+   "compared_with": "pct_ge8",
+   "spearman": 0.9398,
+   "top5_overlap": 4,
+   "bottom5_overlap": 3
+  },
+  {
+   "year": 2024,
+   "key": "english",
+   "label": "English",
+   "compared_with": "pct_lt5",
+   "spearman": 0.9783,
+   "top5_overlap": 4,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2024,
+   "key": "foreign_language",
+   "label": "Foreign language (all)",
+   "compared_with": "median",
+   "spearman": 0.983,
+   "top5_overlap": 5,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2024,
+   "key": "foreign_language",
+   "label": "Foreign language (all)",
+   "compared_with": "pct_ge8",
+   "spearman": 0.9291,
+   "top5_overlap": 4,
+   "bottom5_overlap": 3
+  },
+  {
+   "year": 2024,
+   "key": "foreign_language",
+   "label": "Foreign language (all)",
+   "compared_with": "pct_lt5",
+   "spearman": 0.9762,
+   "top5_overlap": 4,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2024,
+   "key": "geography",
+   "label": "Geography",
+   "compared_with": "median",
+   "spearman": 0.9669,
+   "top5_overlap": 5,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2024,
+   "key": "geography",
+   "label": "Geography",
+   "compared_with": "pct_ge8",
+   "spearman": 0.9603,
+   "top5_overlap": 5,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2024,
+   "key": "geography",
+   "label": "Geography",
+   "compared_with": "pct_lt5",
+   "spearman": 0.8934,
+   "top5_overlap": 2,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2024,
+   "key": "history",
+   "label": "History",
+   "compared_with": "median",
+   "spearman": 0.9347,
+   "top5_overlap": 4,
+   "bottom5_overlap": 3
+  },
+  {
+   "year": 2024,
+   "key": "history",
+   "label": "History",
+   "compared_with": "pct_ge8",
+   "spearman": 0.8686,
+   "top5_overlap": 3,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2024,
+   "key": "history",
+   "label": "History",
+   "compared_with": "pct_lt5",
+   "spearman": 0.9129,
+   "top5_overlap": 4,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2024,
+   "key": "literature",
+   "label": "Literature",
+   "compared_with": "median",
+   "spearman": 0.9827,
+   "top5_overlap": 4,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2024,
+   "key": "literature",
+   "label": "Literature",
+   "compared_with": "pct_ge8",
+   "spearman": 0.9756,
+   "top5_overlap": 5,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2024,
+   "key": "literature",
+   "label": "Literature",
+   "compared_with": "pct_lt5",
+   "spearman": 0.8625,
+   "top5_overlap": 3,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2024,
+   "key": "math",
+   "label": "Mathematics",
+   "compared_with": "median",
+   "spearman": 0.9831,
+   "top5_overlap": 4,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2024,
+   "key": "math",
+   "label": "Mathematics",
+   "compared_with": "pct_ge8",
+   "spearman": 0.8836,
+   "top5_overlap": 4,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2024,
+   "key": "math",
+   "label": "Mathematics",
+   "compared_with": "pct_lt5",
+   "spearman": 0.9615,
+   "top5_overlap": 3,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2024,
+   "key": "physics",
+   "label": "Physics",
+   "compared_with": "median",
+   "spearman": 0.9798,
+   "top5_overlap": 5,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2024,
+   "key": "physics",
+   "label": "Physics",
+   "compared_with": "pct_ge8",
+   "spearman": 0.9493,
+   "top5_overlap": 4,
+   "bottom5_overlap": 2
+  },
+  {
+   "year": 2024,
+   "key": "physics",
+   "label": "Physics",
+   "compared_with": "pct_lt5",
+   "spearman": 0.9187,
+   "top5_overlap": 5,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2025,
+   "key": "biology",
+   "label": "Biology",
+   "compared_with": "median",
+   "spearman": 0.9823,
+   "top5_overlap": 4,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2025,
+   "key": "biology",
+   "label": "Biology",
+   "compared_with": "pct_ge8",
+   "spearman": 0.8545,
+   "top5_overlap": 4,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2025,
+   "key": "biology",
+   "label": "Biology",
+   "compared_with": "pct_lt5",
+   "spearman": 0.9273,
+   "top5_overlap": 5,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2025,
+   "key": "chemistry",
+   "label": "Chemistry",
+   "compared_with": "median",
+   "spearman": 0.9886,
+   "top5_overlap": 5,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2025,
+   "key": "chemistry",
+   "label": "Chemistry",
+   "compared_with": "pct_ge8",
+   "spearman": 0.9664,
+   "top5_overlap": 5,
+   "bottom5_overlap": 3
+  },
+  {
+   "year": 2025,
+   "key": "chemistry",
+   "label": "Chemistry",
+   "compared_with": "pct_lt5",
+   "spearman": 0.9832,
+   "top5_overlap": 3,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2025,
+   "key": "economics_law",
+   "label": "Economics and law",
+   "compared_with": "median",
+   "spearman": 0.9517,
+   "top5_overlap": 2,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2025,
+   "key": "economics_law",
+   "label": "Economics and law",
+   "compared_with": "pct_ge8",
+   "spearman": 0.9899,
+   "top5_overlap": 5,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2025,
+   "key": "economics_law",
+   "label": "Economics and law",
+   "compared_with": "pct_lt5",
+   "spearman": 0.8979,
+   "top5_overlap": 3,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2025,
+   "key": "english",
+   "label": "English",
+   "compared_with": "median",
+   "spearman": 0.9106,
+   "top5_overlap": 4,
+   "bottom5_overlap": 2
+  },
+  {
+   "year": 2025,
+   "key": "english",
+   "label": "English",
+   "compared_with": "pct_ge8",
+   "spearman": 0.8903,
+   "top5_overlap": 4,
+   "bottom5_overlap": 3
+  },
+  {
+   "year": 2025,
+   "key": "english",
+   "label": "English",
+   "compared_with": "pct_lt5",
+   "spearman": 0.9866,
+   "top5_overlap": 4,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2025,
+   "key": "foreign_language",
+   "label": "Foreign language (all)",
+   "compared_with": "median",
+   "spearman": 0.9182,
+   "top5_overlap": 3,
+   "bottom5_overlap": 1
+  },
+  {
+   "year": 2025,
+   "key": "foreign_language",
+   "label": "Foreign language (all)",
+   "compared_with": "pct_ge8",
+   "spearman": 0.893,
+   "top5_overlap": 5,
+   "bottom5_overlap": 3
+  },
+  {
+   "year": 2025,
+   "key": "foreign_language",
+   "label": "Foreign language (all)",
+   "compared_with": "pct_lt5",
+   "spearman": 0.9807,
+   "top5_overlap": 3,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2025,
+   "key": "geography",
+   "label": "Geography",
+   "compared_with": "median",
+   "spearman": 0.9783,
+   "top5_overlap": 4,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2025,
+   "key": "geography",
+   "label": "Geography",
+   "compared_with": "pct_ge8",
+   "spearman": 0.8729,
+   "top5_overlap": 4,
+   "bottom5_overlap": 3
+  },
+  {
+   "year": 2025,
+   "key": "geography",
+   "label": "Geography",
+   "compared_with": "pct_lt5",
+   "spearman": 0.934,
+   "top5_overlap": 4,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2025,
+   "key": "history",
+   "label": "History",
+   "compared_with": "median",
+   "spearman": 0.9785,
+   "top5_overlap": 5,
+   "bottom5_overlap": 3
+  },
+  {
+   "year": 2025,
+   "key": "history",
+   "label": "History",
+   "compared_with": "pct_ge8",
+   "spearman": 0.8885,
+   "top5_overlap": 5,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2025,
+   "key": "history",
+   "label": "History",
+   "compared_with": "pct_lt5",
+   "spearman": 0.9239,
+   "top5_overlap": 4,
+   "bottom5_overlap": 3
+  },
+  {
+   "year": 2025,
+   "key": "literature",
+   "label": "Literature",
+   "compared_with": "median",
+   "spearman": 0.976,
+   "top5_overlap": 4,
+   "bottom5_overlap": 3
+  },
+  {
+   "year": 2025,
+   "key": "literature",
+   "label": "Literature",
+   "compared_with": "pct_ge8",
+   "spearman": 0.9221,
+   "top5_overlap": 4,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2025,
+   "key": "literature",
+   "label": "Literature",
+   "compared_with": "pct_lt5",
+   "spearman": 0.8635,
+   "top5_overlap": 3,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2025,
+   "key": "math",
+   "label": "Mathematics",
+   "compared_with": "median",
+   "spearman": 0.9771,
+   "top5_overlap": 5,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2025,
+   "key": "math",
+   "label": "Mathematics",
+   "compared_with": "pct_ge8",
+   "spearman": 0.8585,
+   "top5_overlap": 4,
+   "bottom5_overlap": 3
+  },
+  {
+   "year": 2025,
+   "key": "math",
+   "label": "Mathematics",
+   "compared_with": "pct_lt5",
+   "spearman": 0.9927,
+   "top5_overlap": 5,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2025,
+   "key": "physics",
+   "label": "Physics",
+   "compared_with": "median",
+   "spearman": 0.9783,
+   "top5_overlap": 5,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2025,
+   "key": "physics",
+   "label": "Physics",
+   "compared_with": "pct_ge8",
+   "spearman": 0.9661,
+   "top5_overlap": 4,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2025,
+   "key": "physics",
+   "label": "Physics",
+   "compared_with": "pct_lt5",
+   "spearman": 0.8619,
+   "top5_overlap": 4,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2026,
+   "key": "biology",
+   "label": "Biology",
+   "compared_with": "median",
+   "spearman": 0.9801,
+   "top5_overlap": 4,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2026,
+   "key": "biology",
+   "label": "Biology",
+   "compared_with": "pct_ge8",
+   "spearman": 0.9477,
+   "top5_overlap": 4,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2026,
+   "key": "biology",
+   "label": "Biology",
+   "compared_with": "pct_lt5",
+   "spearman": 0.9496,
+   "top5_overlap": 5,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2026,
+   "key": "chemistry",
+   "label": "Chemistry",
+   "compared_with": "median",
+   "spearman": 0.9902,
+   "top5_overlap": 4,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2026,
+   "key": "chemistry",
+   "label": "Chemistry",
+   "compared_with": "pct_ge8",
+   "spearman": 0.9542,
+   "top5_overlap": 5,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2026,
+   "key": "chemistry",
+   "label": "Chemistry",
+   "compared_with": "pct_lt5",
+   "spearman": 0.9795,
+   "top5_overlap": 5,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2026,
+   "key": "economics_law",
+   "label": "Economics and law",
+   "compared_with": "median",
+   "spearman": 0.9946,
+   "top5_overlap": 4,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2026,
+   "key": "economics_law",
+   "label": "Economics and law",
+   "compared_with": "pct_ge8",
+   "spearman": 0.842,
+   "top5_overlap": 4,
+   "bottom5_overlap": 3
+  },
+  {
+   "year": 2026,
+   "key": "economics_law",
+   "label": "Economics and law",
+   "compared_with": "pct_lt5",
+   "spearman": 0.9957,
+   "top5_overlap": 5,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2026,
+   "key": "english",
+   "label": "English",
+   "compared_with": "median",
+   "spearman": 0.9314,
+   "top5_overlap": 4,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2026,
+   "key": "english",
+   "label": "English",
+   "compared_with": "pct_ge8",
+   "spearman": 0.8448,
+   "top5_overlap": 4,
+   "bottom5_overlap": 3
+  },
+  {
+   "year": 2026,
+   "key": "english",
+   "label": "English",
+   "compared_with": "pct_lt5",
+   "spearman": 0.982,
+   "top5_overlap": 5,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2026,
+   "key": "foreign_language",
+   "label": "Foreign language (all)",
+   "compared_with": "median",
+   "spearman": 0.9474,
+   "top5_overlap": 4,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2026,
+   "key": "foreign_language",
+   "label": "Foreign language (all)",
+   "compared_with": "pct_ge8",
+   "spearman": 0.8448,
+   "top5_overlap": 4,
+   "bottom5_overlap": 3
+  },
+  {
+   "year": 2026,
+   "key": "foreign_language",
+   "label": "Foreign language (all)",
+   "compared_with": "pct_lt5",
+   "spearman": 0.9811,
+   "top5_overlap": 5,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2026,
+   "key": "geography",
+   "label": "Geography",
+   "compared_with": "median",
+   "spearman": 0.9697,
+   "top5_overlap": 4,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2026,
+   "key": "geography",
+   "label": "Geography",
+   "compared_with": "pct_ge8",
+   "spearman": 0.7128,
+   "top5_overlap": 4,
+   "bottom5_overlap": 1
+  },
+  {
+   "year": 2026,
+   "key": "geography",
+   "label": "Geography",
+   "compared_with": "pct_lt5",
+   "spearman": 0.9713,
+   "top5_overlap": 5,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2026,
+   "key": "history",
+   "label": "History",
+   "compared_with": "median",
+   "spearman": 0.9798,
+   "top5_overlap": 4,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2026,
+   "key": "history",
+   "label": "History",
+   "compared_with": "pct_ge8",
+   "spearman": 0.8665,
+   "top5_overlap": 4,
+   "bottom5_overlap": 2
+  },
+  {
+   "year": 2026,
+   "key": "history",
+   "label": "History",
+   "compared_with": "pct_lt5",
+   "spearman": 0.9346,
+   "top5_overlap": 4,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2026,
+   "key": "literature",
+   "label": "Literature",
+   "compared_with": "median",
+   "spearman": 0.9831,
+   "top5_overlap": 5,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2026,
+   "key": "literature",
+   "label": "Literature",
+   "compared_with": "pct_ge8",
+   "spearman": 0.8765,
+   "top5_overlap": 4,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2026,
+   "key": "literature",
+   "label": "Literature",
+   "compared_with": "pct_lt5",
+   "spearman": 0.9059,
+   "top5_overlap": 3,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2026,
+   "key": "math",
+   "label": "Mathematics",
+   "compared_with": "median",
+   "spearman": 0.9865,
+   "top5_overlap": 5,
+   "bottom5_overlap": 4
+  },
+  {
+   "year": 2026,
+   "key": "math",
+   "label": "Mathematics",
+   "compared_with": "pct_ge8",
+   "spearman": 0.9419,
+   "top5_overlap": 4,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2026,
+   "key": "math",
+   "label": "Mathematics",
+   "compared_with": "pct_lt5",
+   "spearman": 0.9884,
+   "top5_overlap": 5,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2026,
+   "key": "physics",
+   "label": "Physics",
+   "compared_with": "median",
+   "spearman": 0.9944,
+   "top5_overlap": 5,
+   "bottom5_overlap": 5
+  },
+  {
+   "year": 2026,
+   "key": "physics",
+   "label": "Physics",
+   "compared_with": "pct_ge8",
+   "spearman": 0.9276,
+   "top5_overlap": 4,
+   "bottom5_overlap": 3
+  },
+  {
+   "year": 2026,
+   "key": "physics",
+   "label": "Physics",
+   "compared_with": "pct_lt5",
+   "spearman": 0.9933,
+   "top5_overlap": 5,
+   "bottom5_overlap": 5
+  }
+ ],
+ "ranking_stability": [
+  {
+   "key": "biology",
+   "label": "Biology",
+   "from": 2024,
+   "to": 2025,
+   "spearman": -0.2119,
+   "max_rise": 29,
+   "max_rise_code": 1,
+   "max_fall": 32,
+   "max_fall_code": 8,
+   "max_rise_name": "Hà Nội",
+   "max_fall_name": "Tuyên Quang"
+  },
+  {
+   "key": "biology",
+   "label": "Biology",
+   "from": 2025,
+   "to": 2026,
+   "spearman": 0.9135,
+   "max_rise": 12,
+   "max_rise_code": 38,
+   "max_fall": 8,
+   "max_fall_code": 75,
+   "max_rise_name": "Thanh Hóa",
+   "max_fall_name": "Đồng Nai"
+  },
+  {
+   "key": "chemistry",
+   "label": "Chemistry",
+   "from": 2024,
+   "to": 2025,
+   "spearman": 0.5083,
+   "max_rise": 31,
+   "max_rise_code": 1,
+   "max_fall": 18,
+   "max_fall_code": 14,
+   "max_rise_name": "Hà Nội",
+   "max_fall_name": "Sơn La"
+  },
+  {
+   "key": "chemistry",
+   "label": "Chemistry",
+   "from": 2025,
+   "to": 2026,
+   "spearman": 0.8759,
+   "max_rise": 15,
+   "max_rise_code": 8,
+   "max_fall": 14,
+   "max_fall_code": 20,
+   "max_rise_name": "Tuyên Quang",
+   "max_fall_name": "Lạng Sơn"
+  },
+  {
+   "key": "economics_law",
+   "label": "Economics and law",
+   "from": 2025,
+   "to": 2026,
+   "spearman": 0.9477,
+   "max_rise": 8,
+   "max_rise_code": 8,
+   "max_fall": 6,
+   "max_fall_code": 20,
+   "max_rise_name": "Tuyên Quang",
+   "max_fall_name": "Lạng Sơn"
+  },
+  {
+   "key": "english",
+   "label": "English",
+   "from": 2024,
+   "to": 2025,
+   "spearman": 0.4393,
+   "max_rise": 30,
+   "max_rise_code": 11,
+   "max_fall": 21,
+   "max_fall_code": 91,
+   "max_rise_name": "Điện Biên",
+   "max_fall_name": "An Giang"
+  },
+  {
+   "key": "english",
+   "label": "English",
+   "from": 2025,
+   "to": 2026,
+   "spearman": 0.8487,
+   "max_rise": 15,
+   "max_rise_code": 8,
+   "max_fall": 14,
+   "max_fall_code": 37,
+   "max_rise_name": "Tuyên Quang",
+   "max_fall_name": "Ninh Bình"
+  },
+  {
+   "key": "foreign_language",
+   "label": "Foreign language (all)",
+   "from": 2024,
+   "to": 2025,
+   "spearman": 0.3742,
+   "max_rise": 30,
+   "max_rise_code": 11,
+   "max_fall": 20,
+   "max_fall_code": 91,
+   "max_rise_name": "Điện Biên",
+   "max_fall_name": "An Giang"
+  },
+  {
+   "key": "foreign_language",
+   "label": "Foreign language (all)",
+   "from": 2025,
+   "to": 2026,
+   "spearman": 0.8487,
+   "max_rise": 16,
+   "max_rise_code": 8,
+   "max_fall": 13,
+   "max_fall_code": 37,
+   "max_rise_name": "Tuyên Quang",
+   "max_fall_name": "Ninh Bình"
+  },
+  {
+   "key": "geography",
+   "label": "Geography",
+   "from": 2024,
+   "to": 2025,
+   "spearman": 0.816,
+   "max_rise": 14,
+   "max_rise_code": 44,
+   "max_fall": 14,
+   "max_fall_code": 14,
+   "max_rise_name": "Quảng Trị",
+   "max_fall_name": "Sơn La"
+  },
+  {
+   "key": "geography",
+   "label": "Geography",
+   "from": 2025,
+   "to": 2026,
+   "spearman": 0.8982,
+   "max_rise": 12,
+   "max_rise_code": 8,
+   "max_fall": 9,
+   "max_fall_code": 86,
+   "max_rise_name": "Tuyên Quang",
+   "max_fall_name": "Vĩnh Long"
+  },
+  {
+   "key": "history",
+   "label": "History",
+   "from": 2024,
+   "to": 2025,
+   "spearman": 0.9264,
+   "max_rise": 9,
+   "max_rise_code": 44,
+   "max_fall": 8,
+   "max_fall_code": 4,
+   "max_rise_name": "Quảng Trị",
+   "max_fall_name": "Cao Bằng"
+  },
+  {
+   "key": "history",
+   "label": "History",
+   "from": 2025,
+   "to": 2026,
+   "spearman": 0.9227,
+   "max_rise": 14,
+   "max_rise_code": 8,
+   "max_fall": 6,
+   "max_fall_code": 11,
+   "max_rise_name": "Tuyên Quang",
+   "max_fall_name": "Điện Biên"
+  },
+  {
+   "key": "literature",
+   "label": "Literature",
+   "from": 2024,
+   "to": 2025,
+   "spearman": 0.8129,
+   "max_rise": 14,
+   "max_rise_code": 44,
+   "max_fall": 13,
+   "max_fall_code": 37,
+   "max_rise_name": "Quảng Trị",
+   "max_fall_name": "Ninh Bình"
+  },
+  {
+   "key": "literature",
+   "label": "Literature",
+   "from": 2025,
+   "to": 2026,
+   "spearman": 0.645,
+   "max_rise": 19,
+   "max_rise_code": 12,
+   "max_fall": 14,
+   "max_fall_code": 22,
+   "max_rise_name": "Lai Châu",
+   "max_fall_name": "Quảng Ninh"
+  },
+  {
+   "key": "math",
+   "label": "Mathematics",
+   "from": 2024,
+   "to": 2025,
+   "spearman": 0.9257,
+   "max_rise": 8,
+   "max_rise_code": 51,
+   "max_fall": 9,
+   "max_fall_code": 82,
+   "max_rise_name": "Quảng Ngãi",
+   "max_fall_name": "Đồng Tháp"
+  },
+  {
+   "key": "math",
+   "label": "Mathematics",
+   "from": 2025,
+   "to": 2026,
+   "spearman": 0.9777,
+   "max_rise": 4,
+   "max_rise_code": 22,
+   "max_fall": 4,
+   "max_fall_code": 38,
+   "max_rise_name": "Quảng Ninh",
+   "max_fall_name": "Thanh Hóa"
+  },
+  {
+   "key": "physics",
+   "label": "Physics",
+   "from": 2024,
+   "to": 2025,
+   "spearman": 0.8839,
+   "max_rise": 15,
+   "max_rise_code": 79,
+   "max_fall": 12,
+   "max_fall_code": 14,
+   "max_rise_name": "Hồ Chí Minh City",
+   "max_fall_name": "Sơn La"
+  },
+  {
+   "key": "physics",
+   "label": "Physics",
+   "from": 2025,
+   "to": 2026,
+   "spearman": 0.9514,
+   "max_rise": 10,
+   "max_rise_code": 14,
+   "max_fall": 5,
+   "max_fall_code": 68,
+   "max_rise_name": "Sơn La",
+   "max_fall_name": "Lâm Đồng"
+  }
+ ],
+ "distribution_shift": [
+  {
+   "key": "math",
+   "label": "Mathematics",
+   "from": 2024,
+   "to": 2025,
+   "mean_from": 6.447,
+   "mean_to": 4.783,
+   "wasserstein": 1.667,
+   "ks": 0.458
+  },
+  {
+   "key": "chemistry",
+   "label": "Chemistry",
+   "from": 2024,
+   "to": 2025,
+   "mean_from": 6.681,
+   "mean_to": 6.065,
+   "wasserstein": 0.621,
+   "ks": 0.179
+  },
+  {
+   "key": "geography",
+   "label": "Geography",
+   "from": 2024,
+   "to": 2025,
+   "mean_from": 7.194,
+   "mean_to": 6.628,
+   "wasserstein": 0.617,
+   "ks": 0.207
+  },
+  {
+   "key": "biology",
+   "label": "Biology",
+   "from": 2024,
+   "to": 2025,
+   "mean_from": 6.284,
+   "mean_to": 5.778,
+   "wasserstein": 0.557,
+   "ks": 0.202
+  },
+  {
+   "key": "english",
+   "label": "English",
+   "from": 2024,
+   "to": 2025,
+   "mean_from": 5.513,
+   "mean_to": 5.375,
+   "wasserstein": 0.402,
+   "ks": 0.124
+  },
+  {
+   "key": "foreign_language",
+   "label": "Foreign language (all)",
+   "from": 2024,
+   "to": 2025,
+   "mean_from": 5.522,
+   "mean_to": 5.406,
+   "wasserstein": 0.385,
+   "ks": 0.119
+  },
+  {
+   "key": "physics",
+   "label": "Physics",
+   "from": 2024,
+   "to": 2025,
+   "mean_from": 6.667,
+   "mean_to": 6.985,
+   "wasserstein": 0.318,
+   "ks": 0.077
+  },
+  {
+   "key": "literature",
+   "label": "Literature",
+   "from": 2024,
+   "to": 2025,
+   "mean_from": 7.231,
+   "mean_to": 7.002,
+   "wasserstein": 0.229,
+   "ks": 0.093
+  },
+  {
+   "key": "history",
+   "label": "History",
+   "from": 2024,
+   "to": 2025,
+   "mean_from": 6.57,
+   "mean_to": 6.519,
+   "wasserstein": 0.171,
+   "ks": 0.057
+  },
+  {
+   "key": "economics_law",
+   "label": "Economics and law",
+   "from": 2025,
+   "to": 2026,
+   "mean_from": 7.691,
+   "mean_to": 5.023,
+   "wasserstein": 2.668,
+   "ks": 0.716
+  },
+  {
+   "key": "geography",
+   "label": "Geography",
+   "from": 2025,
+   "to": 2026,
+   "mean_from": 6.628,
+   "mean_to": 5.101,
+   "wasserstein": 1.527,
+   "ks": 0.336
+  },
+  {
+   "key": "physics",
+   "label": "Physics",
+   "from": 2025,
+   "to": 2026,
+   "mean_from": 6.985,
+   "mean_to": 5.559,
+   "wasserstein": 1.426,
+   "ks": 0.324
+  },
+  {
+   "key": "math",
+   "label": "Mathematics",
+   "from": 2025,
+   "to": 2026,
+   "mean_from": 4.783,
+   "mean_to": 5.652,
+   "wasserstein": 0.868,
+   "ks": 0.195
+  },
+  {
+   "key": "tech_agricultural",
+   "label": "Technology (agricultural)",
+   "from": 2025,
+   "to": 2026,
+   "mean_from": 7.716,
+   "mean_to": 6.961,
+   "wasserstein": 0.755,
+   "ks": 0.256
+  },
+  {
+   "key": "informatics",
+   "label": "Informatics",
+   "from": 2025,
+   "to": 2026,
+   "mean_from": 6.783,
+   "mean_to": 6.073,
+   "wasserstein": 0.71,
+   "ks": 0.186
+  },
+  {
+   "key": "tech_industrial",
+   "label": "Technology (industrial)",
+   "from": 2025,
+   "to": 2026,
+   "mean_from": 5.793,
+   "mean_to": 6.502,
+   "wasserstein": 0.709,
+   "ks": 0.208
+  },
+  {
+   "key": "literature",
+   "label": "Literature",
+   "from": 2025,
+   "to": 2026,
+   "mean_from": 7.002,
+   "mean_to": 6.497,
+   "wasserstein": 0.505,
+   "ks": 0.158
+  },
+  {
+   "key": "english",
+   "label": "English",
+   "from": 2025,
+   "to": 2026,
+   "mean_from": 5.375,
+   "mean_to": 5.074,
+   "wasserstein": 0.363,
+   "ks": 0.133
+  },
+  {
+   "key": "foreign_language",
+   "label": "Foreign language (all)",
+   "from": 2025,
+   "to": 2026,
+   "mean_from": 5.406,
+   "mean_to": 5.093,
+   "wasserstein": 0.357,
+   "ks": 0.132
+  },
+  {
+   "key": "history",
+   "label": "History",
+   "from": 2025,
+   "to": 2026,
+   "mean_from": 6.519,
+   "mean_to": 6.19,
+   "wasserstein": 0.329,
+   "ks": 0.098
+  },
+  {
+   "key": "chemistry",
+   "label": "Chemistry",
+   "from": 2025,
+   "to": 2026,
+   "mean_from": 6.065,
+   "mean_to": 6.284,
+   "wasserstein": 0.326,
+   "ks": 0.098
+  },
+  {
+   "key": "biology",
+   "label": "Biology",
+   "from": 2025,
+   "to": 2026,
+   "mean_from": 5.778,
+   "mean_to": 5.837,
+   "wasserstein": 0.06,
+   "ks": 0.019
+  }
+ ],
+ "precision_summary": [
+  {
+   "year": 2024,
+   "key": "biology",
+   "max_ci_half": 0.097,
+   "n_not_distinguishable": 3
+  },
+  {
+   "year": 2024,
+   "key": "chemistry",
+   "max_ci_half": 0.124,
+   "n_not_distinguishable": 2
+  },
+  {
+   "year": 2024,
+   "key": "civics",
+   "max_ci_half": 0.0427,
+   "n_not_distinguishable": 1
+  },
+  {
+   "year": 2024,
+   "key": "english",
+   "max_ci_half": 0.0525,
+   "n_not_distinguishable": 1
+  },
+  {
+   "year": 2024,
+   "key": "foreign_language",
+   "max_ci_half": 0.0525,
+   "n_not_distinguishable": 1
+  },
+  {
+   "year": 2024,
+   "key": "geography",
+   "max_ci_half": 0.0437,
+   "n_not_distinguishable": 1
+  },
+  {
+   "year": 2024,
+   "key": "history",
+   "max_ci_half": 0.0502,
+   "n_not_distinguishable": 1
+  },
+  {
+   "year": 2024,
+   "key": "literature",
+   "max_ci_half": 0.0409,
+   "n_not_distinguishable": 1
+  },
+  {
+   "year": 2024,
+   "key": "math",
+   "max_ci_half": 0.0488,
+   "n_not_distinguishable": 1
+  },
+  {
+   "year": 2024,
+   "key": "physics",
+   "max_ci_half": 0.1251,
+   "n_not_distinguishable": 4
+  },
+  {
+   "year": 2025,
+   "key": "biology",
+   "max_ci_half": 0.1358,
+   "n_not_distinguishable": 8
+  },
+  {
+   "year": 2025,
+   "key": "chemistry",
+   "max_ci_half": 0.1611,
+   "n_not_distinguishable": 5
+  },
+  {
+   "year": 2025,
+   "key": "economics_law",
+   "max_ci_half": 0.0841,
+   "n_not_distinguishable": 5
+  },
+  {
+   "year": 2025,
+   "key": "english",
+   "max_ci_half": 0.1357,
+   "n_not_distinguishable": 2
+  },
+  {
+   "year": 2025,
+   "key": "foreign_language",
+   "max_ci_half": 0.1383,
+   "n_not_distinguishable": 2
+  },
+  {
+   "year": 2025,
+   "key": "geography",
+   "max_ci_half": 0.0743,
+   "n_not_distinguishable": 1
+  },
+  {
+   "year": 2025,
+   "key": "history",
+   "max_ci_half": 0.0649,
+   "n_not_distinguishable": 4
+  },
+  {
+   "year": 2025,
+   "key": "informatics",
+   "max_ci_half": 1.2383,
+   "n_not_distinguishable": 12
+  },
+  {
+   "year": 2025,
+   "key": "literature",
+   "max_ci_half": 0.0414,
+   "n_not_distinguishable": 1
+  },
+  {
+   "year": 2025,
+   "key": "math",
+   "max_ci_half": 0.0419,
+   "n_not_distinguishable": 0
+  },
+  {
+   "year": 2025,
+   "key": "physics",
+   "max_ci_half": 0.108,
+   "n_not_distinguishable": 3
+  },
+  {
+   "year": 2025,
+   "key": "tech_agricultural",
+   "max_ci_half": 0.2451,
+   "n_not_distinguishable": 9
+  },
+  {
+   "year": 2025,
+   "key": "tech_industrial",
+   "max_ci_half": 1.2297,
+   "n_not_distinguishable": 16
+  },
+  {
+   "year": 2026,
+   "key": "biology",
+   "max_ci_half": 0.138,
+   "n_not_distinguishable": 6
+  },
+  {
+   "year": 2026,
+   "key": "chemistry",
+   "max_ci_half": 0.132,
+   "n_not_distinguishable": 2
+  },
+  {
+   "year": 2026,
+   "key": "economics_law",
+   "max_ci_half": 0.0771,
+   "n_not_distinguishable": 2
+  },
+  {
+   "year": 2026,
+   "key": "english",
+   "max_ci_half": 0.142,
+   "n_not_distinguishable": 3
+  },
+  {
+   "year": 2026,
+   "key": "foreign_language",
+   "max_ci_half": 0.1445,
+   "n_not_distinguishable": 3
+  },
+  {
+   "year": 2026,
+   "key": "geography",
+   "max_ci_half": 0.0686,
+   "n_not_distinguishable": 1
+  },
+  {
+   "year": 2026,
+   "key": "history",
+   "max_ci_half": 0.0573,
+   "n_not_distinguishable": 2
+  },
+  {
+   "year": 2026,
+   "key": "informatics",
+   "max_ci_half": 0.5134,
+   "n_not_distinguishable": 7
+  },
+  {
+   "year": 2026,
+   "key": "literature",
+   "max_ci_half": 0.0396,
+   "n_not_distinguishable": 0
+  },
+  {
+   "year": 2026,
+   "key": "math",
+   "max_ci_half": 0.0487,
+   "n_not_distinguishable": 0
+  },
+  {
+   "year": 2026,
+   "key": "physics",
+   "max_ci_half": 0.1146,
+   "n_not_distinguishable": 1
+  },
+  {
+   "year": 2026,
+   "key": "tech_agricultural",
+   "max_ci_half": 0.8296,
+   "n_not_distinguishable": 6
+  },
+  {
+   "year": 2026,
+   "key": "tech_industrial",
+   "max_ci_half": 4.5569,
+   "n_not_distinguishable": 12
+  }
+ ]
+}

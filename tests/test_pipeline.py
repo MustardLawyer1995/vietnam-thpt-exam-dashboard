@@ -1,10 +1,14 @@
-"""End-to-end tests of build_data.py, verify.py and analysis.py on small synthetic data.
+"""Automated sanity and contract tests for the THPT exam-score data pipeline.
 
-The synthetic files copy the column layout of the real source files, so the tests run in
-seconds without downloading anything.  Run with:  python -m pytest -q
+Part 1 runs steps 03 to 05 and verify.py end to end on small synthetic raw files that copy
+the column layout of the real source files, so it runs in seconds without downloading
+anything. Part 2 checks the files committed in data/dashboard/ that the live dashboard reads.
+
+Run from the project root:  pytest
 """
 from __future__ import annotations
 
+import importlib
 import json
 import sys
 from pathlib import Path
@@ -13,13 +17,17 @@ import numpy as np
 import pandas as pd
 import pytest
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
 
-import analysis  # noqa: E402
-import correlations  # noqa: E402
-import build_data  # noqa: E402
+import config as C  # noqa: E402
 import verify  # noqa: E402
+
+clean_merge = importlib.import_module("03_clean_merge")
+process_stats = importlib.import_module("04_process_stats")
+export_dashboard = importlib.import_module("05_export_dashboard")
+
+DASH = ROOT / "data" / "dashboard"
 
 OLD_CODES = list(range(1, 65))
 NEW_CODES = [1, 4, 8, 11, 12, 14, 15, 19, 20, 22, 24, 25, 31, 33, 37, 38, 40, 42, 44, 46, 48,
@@ -29,6 +37,7 @@ NEW_COLS = ["Toan", "NguVan", "VatLy", "HoaHoc", "SinhHoc", "LichSu", "DiaLy", "
             "TinHoc", "CongNgheCongNghiep", "CongNgheNongNghiep", "NgoaiNgu"]
 N = 4000
 RAW_DIR = [None]  # set by the fixture
+PROCESSED = [None]
 
 
 def make_year(rng, year, codes, cols, new_curriculum):
@@ -56,21 +65,26 @@ def make_year(rng, year, codes, cols, new_curriculum):
 
 @pytest.fixture(scope="module")
 def built(tmp_path_factory):
+    """Synthetic raw files -> step 03 -> step 04 -> step 05; returns the dashboard folder."""
     raw = tmp_path_factory.mktemp("raw")
-    out = tmp_path_factory.mktemp("out")
+    processed = tmp_path_factory.mktemp("processed")
+    clean = tmp_path_factory.mktemp("clean")
+    out = tmp_path_factory.mktemp("dashboard")
     rng = np.random.default_rng(0)
     make_year(rng, 2024, OLD_CODES, OLD_COLS, False).to_csv(raw / "du_lieu_diem_thi_2024.csv", index=False)
     make_year(rng, 2025, OLD_CODES, NEW_COLS, True).to_csv(raw / "du-lieu-diem-thi-2025-ct2018.csv", index=False)
     make_year(rng, 2026, NEW_CODES, NEW_COLS, True).to_csv(raw / "du_lieu_diem_thi_2026.csv", index=False)
-    RAW_DIR[0] = raw
-    code = build_data.main(["--data-dir", str(raw), "--out", str(out)])
-    assert code == 0
+    RAW_DIR[0], PROCESSED[0] = raw, processed
+    assert clean_merge.main(["--data-dir", str(raw), "--out", str(processed), "--clean-dir", str(clean)]) == 0
+    assert (clean / "cleaning_log.json").exists()
+    assert process_stats.main(["--data", str(processed), "--data-dir", str(raw),
+                               "--min-n", "20", "--min-pairs", "50"]) == 0
+    assert export_dashboard.main(["--src", str(processed), "--out", str(out)]) == 0
     return out
 
 
 def test_outputs_exist(built):
-    for name in ("summary.json", "summary.csv", "choices.json", "meta.json",
-                 "hist/2024.json", "hist/2025.json", "hist/2026.json"):
+    for name in C.DASHBOARD_FILES:
         assert (built / name).exists(), name
 
 
@@ -127,22 +141,16 @@ def test_elective_shares_sum_to_100(built):
 
 
 def test_analysis_runs(built):
-    assert analysis.main.__code__.co_argcount == 0
-    sys_argv = sys.argv
-    try:
-        sys.argv = ["analysis.py", "--data", str(built), "--min-n", "20"]
-        assert analysis.main() == 0
-    finally:
-        sys.argv = sys_argv
     a = json.loads((built / "analysis.json").read_text(encoding="utf-8"))
     assert {"ranking_sensitivity", "ranking_stability", "distribution_shift"} <= set(a)
     assert a["ranking_stability"] and a["ranking_sensitivity"]
     for r in a["ranking_sensitivity"] + a["ranking_stability"]:
         assert -1 <= r["spearman"] <= 1
+    for name in ("ranking_sensitivity", "ranking_stability", "distribution_shift", "precision"):
+        assert (PROCESSED[0] / f"analysis_{name}.csv").exists()
 
 
 def test_correlations(built):
-    assert correlations.main(["--data-dir", str(RAW_DIR[0]), "--out", str(built), "--min-pairs", "50"]) == 0
     c = json.loads((built / "correlations.json").read_text(encoding="utf-8"))
     assert set(c) == {"2024", "2025", "2026"}
     for year in c.values():
@@ -155,3 +163,40 @@ def test_correlations(built):
                     assert -1 <= year["r"][i][j] <= 1
         text = json.dumps(year)
         assert "SBD" not in text
+
+
+# ----------------------------------------------------------------------------
+# Part 2: the committed dashboard files
+# ----------------------------------------------------------------------------
+def test_dashboard_files_exist_and_nonempty():
+    for name in C.DASHBOARD_FILES:
+        p = DASH / name
+        assert p.exists(), f"Missing dashboard export: {name}"
+        assert p.stat().st_size > 0, f"Empty dashboard export: {name}"
+
+
+def test_dashboard_summary_schema_and_provinces():
+    s = pd.read_csv(DASH / "summary.csv", encoding="utf-8-sig")
+    assert {"year", "curriculum", "level", "code", "name", "kind", "key", "n", "mean",
+            "median", "std", "pct_lt5", "pct_ge8"} <= set(s.columns)
+    assert set(s.year) == {2024, 2025, 2026}
+    assert set(s[s.year == 2024].curriculum) == {"GDPT2006"}
+    assert set(s[s.year >= 2025].curriculum) == {"GDPT2018"}
+    p34 = s[(s.level == "P34") & (s.code.astype(str) != str(C.UNKNOWN_CODE))]
+    assert p34.code.nunique() == 34
+    subj = s[s.kind == "subject"]
+    assert subj["mean"].between(0, 10).all()
+
+
+def test_dashboard_has_no_personal_data():
+    for f in DASH.rglob("*"):
+        if f.is_file():
+            text = f.read_text(encoding="utf-8-sig")
+            for field in C.PERSONAL_FIELDS:
+                assert f'"{field}"' not in text and not text.startswith(f"{field},"), (f.name, field)
+
+
+def test_dashboard_math_national_candidates_plausible():
+    s = pd.read_csv(DASH / "summary.csv", encoding="utf-8-sig")
+    vn = s[(s.level == "VN") & (s.key == "math")].set_index("year")
+    assert vn.n.between(800_000, 1_300_000).all()

@@ -1,5 +1,22 @@
-# Raw candidate-level data (contains candidate numbers) - never push to GitHub
-data/raw/
+# Raw candidate-level exam files: they contain candidate numbers (SBD), so they are never
+# pushed. Rebuild them with:  python scripts/01_collect_data.py
+# The small lookup tables and the download metadata in data/raw/ are kept.
+data/raw/du_lieu_diem_thi_*.csv
+data/raw/du-lieu-diem-thi-*.csv
+data/raw/*.part
+
+# Python
 __pycache__/
-.venv/
+*.py[cod]
+.ipynb_checkpoints/
 .pytest_cache/
+.venv/
+venv/
+env/
+
+# Editors / OS
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*

@@ -1,0 +1,29 @@
+{
+  "source": "https://github.com/sdgedfegw/du-lieu-diem-thi",
+  "license": "MIT",
+  "branch": "main",
+  "downloaded_utc": "2026-12-14T05:23:58Z",
+  "files": [
+    {
+      "year": 2024,
+      "file": "du_lieu_diem_thi_2024.csv",
+      "bytes": 96795073,
+      "sha256": "8bd378131f5cb12ac4cd327fd5c0a128a577c5436b92c8fcdc2cb84ec3f3c6bb",
+      "hash_matches_source": true
+    },
+    {
+      "year": 2025,
+      "file": "du-lieu-diem-thi-2025-ct2018.csv",
+      "bytes": 76591198,
+      "sha256": "f40b57e69de5b68951719f2f01281047c716d8c5d2e9963eb909e5335b6010b3",
+      "hash_matches_source": true
+    },
+    {
+      "year": 2026,
+      "file": "du_lieu_diem_thi_2026.csv",
+      "bytes": 78964743,
+      "sha256": "654c771261ff93b35785ab3aa3cbecf2fce38ec29c8c2a4a2e34e683187da523",
+      "hash_matches_source": true
+    }
+  ]
+}
