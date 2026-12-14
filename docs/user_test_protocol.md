@@ -33,10 +33,14 @@ After the tasks, ask participants to rate each statement from 1 (strongly disagr
 
 **Scoring:** for odd items, score − 1; for even items, 5 − score. Sum the ten values and multiply by 2.5 (range 0–100). 68 is about average; above 80 is good.
 
-## Results table for the report (Section 6.4)
+## Recording sheet (copy the results into Section 6.4 of the report)
 
 | Participant | T1 | T2 | T3 | T4 | T5 | SUS |
 |---|---|---|---|---|---|---|
-| P1 | ✓ 12 s | | | | | |
+| P1 | | | | | | |
+| P2 | | | | | | |
+| P3 | | | | | | |
+| P4 | | | | | | |
+| P5 | | | | | | |
 
 Then summarise: task success rate per task, median time, mean SUS, the three most common problems, and what you changed (or why you did not).

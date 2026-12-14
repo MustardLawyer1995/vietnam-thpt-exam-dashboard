@@ -1,7 +1,20 @@
 # Before and After the New Curriculum: Vietnam's High-School Graduation Exam, 2024–2026
 
 **Course:** IT138IU Data Science and Data Visualization, International University – VNU-HCM
-**Team:** ✎ TO FILL: member names and student IDs
+**Group:** ……………
+**Lecturer:** ……………
+**Submitted:** ……………
+
+<!-- Fill in every dotted blank below, then run: python scripts/make_report_pdf.py
+     python scripts/check_submission.py lists any blank still left. -->
+
+| Member | Student ID | Email |
+|---|---|---|
+| …………… | …………… | …………… |
+| …………… | …………… | …………… |
+| …………… | …………… | …………… |
+| …………… | …………… | …………… |
+
 **Live dashboard:** https://mustardlawyer1995.github.io/vietnam-thpt-exam-dashboard/
 **Source code:** https://github.com/MustardLawyer1995/vietnam-thpt-exam-dashboard
 
@@ -79,7 +92,24 @@ Outputs: `summary.csv/json` (one row per year × level × place × subject or bl
 - re-merging the 63 old provinces reproduces the 34-province figures;
 - every score distribution adds up to its candidate count, and elective shares add up to 100%;
 - no candidate numbers, names or dates of birth appear in the output;
-- the one warning: `data/raw/official_reference.csv`, where official Ministry figures can be entered for comparison, is still empty. ✎ TO FILL: enter at least the official candidate counts and national means for Mathematics, then rerun `scripts/verify.py` and update this paragraph.
+- the one warning: `data/raw/official_reference.csv` has no official figures yet. Once it has rows, `verify.py` compares each with our output.
+
+**Comparison with official figures.** The Ministry of Education and Training publishes score distributions for each subject every year. The table compares them with our figures for Mathematics.
+
+<!-- Copy each official value from the Ministry's published score distribution, add the same rows to
+     data/raw/official_reference.csv (year,key,metric,value,tolerance,source), rerun scripts/verify.py
+     and write its result in the line under the table. Leave a row out rather than estimate it. -->
+
+| Year | Figure | Official (Ministry) | Ours | Difference | Source |
+|---|---|---:|---:|---:|---|
+| 2024 | Candidates who sat Mathematics | …………… | 1,045,613 | …………… | …………… |
+| 2024 | National mean, Mathematics | …………… | 6.45 | …………… | …………… |
+| 2025 | Candidates who sat Mathematics | …………… | 1,126,172 | …………… | …………… |
+| 2025 | National mean, Mathematics | …………… | 4.78 | …………… | …………… |
+| 2026 | Candidates who sat Mathematics | …………… | 1,192,437 | …………… | …………… |
+| 2026 | National mean, Mathematics | …………… | 5.65 | …………… | …………… |
+
+Result of `verify.py` with these figures: …………… FAIL, …………… PASS, …………… WARN.
 
 As a plausibility check of the province mapping, the ratio of 2026 to 2025 candidates lies between 1.01 and 1.10 for all 34 provinces (national: 1.06); a wrong mapping would produce outliers. Our 2026 total (1,208,863) is within 0.7% of an independent count from another crawl (1,200,202).
 
@@ -248,7 +278,31 @@ We tested every interaction in a desktop browser at 1400 px and 800 px wide and 
 
 ### 6.4 User testing
 
-✎ TO FILL: run the protocol in `docs/user_test_protocol.md` with at least five people outside the team, then replace this paragraph with the results table (task success, time, SUS score) and the changes you made in response. Do not submit this section with invented numbers.
+<!-- Run the protocol in Appendix B (docs/user_test_protocol.md) with at least five people outside the
+     team and fill in the tables from what you recorded. Never enter numbers that were not measured. -->
+
+We ran the protocol in Appendix B with …………… participants (……………) on ……………. Each session took about …………… minutes. The tasks were T1 to T5 in Appendix B; each cell gives success (✓ or ✗) and time in seconds.
+
+| Participant | T1 | T2 | T3 | T4 | T5 | SUS |
+|---|---|---|---|---|---|---:|
+| P1 | …………… | …………… | …………… | …………… | …………… | …………… |
+| P2 | …………… | …………… | …………… | …………… | …………… | …………… |
+| P3 | …………… | …………… | …………… | …………… | …………… | …………… |
+| P4 | …………… | …………… | …………… | …………… | …………… | …………… |
+| P5 | …………… | …………… | …………… | …………… | …………… | …………… |
+
+| | T1 | T2 | T3 | T4 | T5 |
+|---|---:|---:|---:|---:|---:|
+| Success rate | …………… | …………… | …………… | …………… | …………… |
+| Median time (s) | …………… | …………… | …………… | …………… | …………… |
+
+Mean SUS score: …………… (68 is about average; above 80 is good).
+
+| Problem observed | Participants | What we changed |
+|---|---:|---|
+| …………… | …………… | …………… |
+| …………… | …………… | …………… |
+| …………… | …………… | …………… |
 
 ## 7. Limitations
 
@@ -266,17 +320,25 @@ The 2018 curriculum changed the exam in two visible ways: score distributions sh
 
 ## 9. Use of AI tools
 
-✎ TO FILL: review and adjust this paragraph so that it states exactly what your team did.
+<!-- Check that this paragraph states exactly what your team did, and edit it if not. -->
 
 We used Claude (Anthropic) as a coding and writing assistant: to draft the data-processing and verification scripts, the dashboard code and parts of this report. Every script was run on the real data by the team, every figure in this report was checked against the output files, and design decisions (research questions, chart types, colour roles) were discussed and approved by the team. Text generated with AI assistance was edited by the team, and we take responsibility for all content.
 
+Other AI tools used, and for what: ……………
+
+Reviewed and approved by all members: …………… (date)
+
 ## 10. Team contributions
 
-✎ TO FILL: one row per member with concrete tasks (for example "wrote scripts/03_clean_merge.py and verify.py; Sections 2 and 7"). Avoid "100% each".
+<!-- One row per member with concrete tasks, for example "wrote scripts/03_clean_merge.py and
+     verify.py; Sections 2 and 7". Avoid "100% each". -->
 
-| Member | Student ID | Main contributions |
-|---|---|---|
-| | | |
+| Member | Student ID | Main contributions | Share of work |
+|---|---|---|---:|
+| …………… | …………… | …………… | …………… |
+| …………… | …………… | …………… | …………… |
+| …………… | …………… | …………… | …………… |
+| …………… | …………… | …………… | …………… |
 
 ## References
 
@@ -294,3 +356,7 @@ We used Claude (Anthropic) as a coding and writing assistant: to draft the data-
 ## Appendix A. Project workflow
 
 See `docs/project_workflow.md`.
+
+## Appendix B. User test protocol
+
+See `docs/user_test_protocol.md`.

@@ -1,6 +1,6 @@
 """Pre-submission check: fails if the report still contains unfinished parts.
 
-Looks for the "TO FILL" marker used in docs/final_report.md and for common leftover drafting
+Looks for the "……" blanks and the "TO FILL" marker used in docs/final_report.md and for common leftover drafting
 notes (TODO, placeholder, "to be added", "[To confirm", lorem ipsum).
 
 Usage:  python scripts/check_submission.py [files...]   (default: docs/final_report.md)
@@ -15,7 +15,7 @@ import config as C
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-PATTERNS = [r"TO FILL", r"\bTODO\b", r"placeholder", r"to be added", r"\[to confirm", r"lorem ipsum", r"\bTBD\b"]
+PATTERNS = [r"……", r"TO FILL", r"\bTODO\b", r"placeholder", r"to be added", r"\[to confirm", r"lorem ipsum", r"\bTBD\b"]
 
 
 def main(argv: list[str]) -> int:
