@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -33,6 +34,23 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 TOL_MEAN = 1e-3
 
 results: list[tuple[str, str, str]] = []
+
+# Colours for [PASS], [WARN] and [FAIL] in a terminal; plain text when the output is redirected
+# to a file or NO_COLOR is set.
+COLOURS = {"PASS": "\033[32m", "WARN": "\033[33m", "FAIL": "\033[31m"}
+RESET = "\033[0m"
+
+
+def use_colour() -> bool:
+    if os.environ.get("NO_COLOR") or not sys.stdout.isatty():
+        return False
+    if os.name == "nt":
+        os.system("")  # switches on colour codes in the Windows console
+    return True
+
+
+def paint(text: str, status: str, on: bool) -> str:
+    return f"{COLOURS[status]}{text}{RESET}" if on else text
 
 
 def check(name: str, ok: bool, detail: str = "") -> None:
@@ -167,13 +185,15 @@ def main(argv=None) -> int:
             warn(f"Unknown province in {year}",
                  f"{share:.2%} of candidates; unknown codes: {log['unmapped_codes_top']}")
 
+    colour = use_colour()
     width = max(len(n) for _, n, _ in results)
     for status, name, detail in results:
-        print(f"[{status}] {name.ljust(width)}  {detail}".rstrip())
+        print(f"{paint(f'[{status}]', status, colour)} {name.ljust(width)}  {detail}".rstrip())
     n_fail = sum(1 for r in results if r[0] == "FAIL")
     n_warn = sum(1 for r in results if r[0] == "WARN")
     n_pass = sum(1 for r in results if r[0] == "PASS")
-    print(f"\n{n_fail} FAIL, {n_warn} WARN, {n_pass} PASS")
+    summary = f"{n_fail} FAIL, {n_warn} WARN, {n_pass} PASS"
+    print("\n" + paint(summary, "FAIL" if n_fail else "WARN" if n_warn else "PASS", colour))
     return 1 if n_fail else 0
 
 
