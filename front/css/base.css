@@ -32,6 +32,19 @@ a { color: #1b64be; }
 .about summary { cursor: pointer; color: var(--text-primary); font-weight: 600; }
 .about ul { margin: 8px 0 0; padding-left: 20px; line-height: 1.5; }
 
+.questions { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.questions a {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary);
+  text-decoration: none; font-size: 14px;
+}
+.questions a:hover { border-color: var(--axis); }
+.q-tag {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 22px; padding: 0 6px;
+  border-radius: 6px; background: var(--accent-soft); color: #0e3d7e; font-size: 12px; font-weight: 700;
+}
+.q-extra { background: var(--neutral-mid); color: var(--text-primary); }
+
 .section-title { font-size: 16px; margin: 22px 0 10px; font-weight: 650; }
 .hint { font-weight: 400; color: var(--text-secondary); font-size: 13px; margin-left: 6px; }
 

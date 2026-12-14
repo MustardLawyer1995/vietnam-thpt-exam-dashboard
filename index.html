@@ -16,8 +16,13 @@
   <header class="page-header">
     <h1>Before and after the new curriculum</h1>
     <p class="subtitle">Vietnam's national high-school graduation exam, 2024–2026: score distributions, subject choices and provincial differences for about 3.4 million candidates.</p>
+    <ol class="questions" aria-label="Research questions">
+      <li><a href="#q1"><span class="q-tag">Q1</span> How did the score distributions change with the new curriculum?</a></li>
+      <li><a href="#q2"><span class="q-tag">Q2</span> Which electives did candidates choose, and where?</a></li>
+      <li><a href="#q3"><span class="q-tag">Q3</span> How do the 34 provinces compare, and is the ranking stable?</a></li>
+    </ol>
     <details class="about">
-      <summary>About the data</summary>
+      <summary>About the data and methods</summary>
       <ul>
         <li><strong>Source:</strong> candidate-level scores compiled in <a href="https://github.com/sdgedfegw/du-lieu-diem-thi">sdgedfegw/du-lieu-diem-thi</a> (MIT License) from public score look-up pages. Only aggregates are published here; no candidate numbers or names.</li>
         <li><strong>Two curricula:</strong> 2024 is the last exam under the 2006 curriculum. 2025 and 2026 follow the 2018 curriculum, with different subjects, question formats and two elective subjects. Differences between 2024 and later years show a shift in score distributions, not necessarily a change in student ability.</li>
@@ -30,7 +35,7 @@
   </header>
 
   <section class="story" aria-label="Key findings">
-    <h2 class="section-title">Key findings <span class="hint">Select a finding to set up the views below.</span></h2>
+    <h2 class="section-title">Key findings <span class="hint">Each card answers one question. Select it to set up the views below.</span></h2>
     <div id="story-cards" class="story-cards"></div>
   </section>
 
@@ -51,78 +56,97 @@
     <button id="reset-button" class="button ghost" type="button">Reset all</button>
   </nav>
 
-  <main class="grid">
-    <section class="card card-map" aria-labelledby="map-title">
-      <div class="card-head">
-        <h2 id="map-title" class="card-title">Provinces</h2>
-        <button class="button ghost small table-toggle" data-view="map" type="button">Table</button>
-      </div>
-      <p id="map-subtitle" class="card-subtitle"></p>
-      <div id="map" class="chart"></div>
-      <div id="map-legend" class="legend"></div>
-      <div id="map-table" class="table-view" hidden></div>
-    </section>
-
-    <div class="stack">
-      <section class="card" aria-labelledby="hist-title">
+  <main class="layout">
+    <aside class="map-column">
+      <section class="card card-map" aria-labelledby="map-title">
         <div class="card-head">
-          <h2 id="hist-title" class="card-title">Score distribution</h2>
-          <button class="button ghost small table-toggle" data-view="hist" type="button">Table</button>
+          <h2 id="map-title" class="card-title">Map of the 34 provinces</h2>
+          <button class="button ghost small table-toggle" data-view="map" type="button">Table</button>
         </div>
-        <p id="hist-subtitle" class="card-subtitle"></p>
-        <div id="hist-legend" class="legend"></div>
-        <div id="hist" class="chart"></div>
-        <p class="card-note">Drag across the chart to select a score range; the map then shows the share of candidates in that range. Click outside the selection to clear it.</p>
-        <div id="hist-table" class="table-view" hidden></div>
+        <p id="map-subtitle" class="card-subtitle"></p>
+        <div id="map" class="chart"></div>
+        <div id="map-legend" class="legend"></div>
+        <p class="card-note">The map follows the map measure, a score range brushed in Q1 or a pair selected in Q2. Select a province to compare it in Q3.</p>
+        <div id="map-table" class="table-view" hidden></div>
+      </section>
+    </aside>
+
+    <div class="questions-column">
+      <section id="q1" class="question" aria-labelledby="q1-title">
+        <h2 id="q1-title" class="question-title"><span class="q-tag">Q1</span> How did the score distributions change?</h2>
+        <p class="question-lead">Compare the whole distribution of a subject across the last exam under the 2006 curriculum (2024) and the first two under the 2018 curriculum (2025, 2026).</p>
+        <section class="card" aria-labelledby="hist-title">
+          <div class="card-head">
+            <h3 id="hist-title" class="card-title">Score distribution by year</h3>
+            <button class="button ghost small table-toggle" data-view="hist" type="button">Table</button>
+          </div>
+          <p id="hist-subtitle" class="card-subtitle"></p>
+          <div id="hist-legend" class="legend"></div>
+          <div id="hist" class="chart"></div>
+          <p class="card-note">Dashed lines mark each year's mean. Drag across the chart to select a score range; the map then shows the share of candidates in that range. Click outside the selection to clear it.</p>
+          <div id="hist-table" class="table-view" hidden></div>
+        </section>
       </section>
 
-      <section class="card" aria-labelledby="choices-title">
-        <div class="card-head">
-          <h2 id="choices-title" class="card-title">Elective combinations</h2>
-          <button class="button ghost small table-toggle" data-view="choices" type="button">Table</button>
-        </div>
-        <p id="choices-subtitle" class="card-subtitle"></p>
-        <div id="choices-legend" class="legend"></div>
-        <div id="choices" class="chart"></div>
-        <p class="card-note">Select a combination to map how often each province chose it. Candidates with other than two electives (about 1–2%) are left out.</p>
-        <div id="choices-table" class="table-view" hidden></div>
+      <section id="q2" class="question" aria-labelledby="q2-title">
+        <h2 id="q2-title" class="question-title"><span class="q-tag">Q2</span> Which electives did candidates choose?</h2>
+        <p class="question-lead">From 2025 candidates choose two electives. The bars rank the most common pairs; selecting one shows on the map where it was chosen.</p>
+        <section class="card" aria-labelledby="choices-title">
+          <div class="card-head">
+            <h3 id="choices-title" class="card-title">Most common pairs of electives</h3>
+            <button class="button ghost small table-toggle" data-view="choices" type="button">Table</button>
+          </div>
+          <p id="choices-subtitle" class="card-subtitle"></p>
+          <div id="choices-legend" class="legend"></div>
+          <div id="choices" class="chart"></div>
+          <p class="card-note">Select a combination to map how often each province chose it. Candidates with other than two electives (about 1–2%) are left out.</p>
+          <div id="choices-table" class="table-view" hidden></div>
+        </section>
       </section>
-    </div>
 
-    <section class="card" aria-labelledby="rank-title">
-      <div class="card-head">
-        <h2 id="rank-title" class="card-title">Province ranking</h2>
-        <button class="button ghost small table-toggle" data-view="rank" type="button">Table</button>
-      </div>
-      <p id="rank-subtitle" class="card-subtitle"></p>
-      <div id="rank" class="chart"></div>
-      <p id="rank-note" class="card-note"></p>
-      <div id="rank-table" class="table-view" hidden></div>
-    </section>
+      <section id="q3" class="question" aria-labelledby="q3-title">
+        <h2 id="q3-title" class="question-title"><span class="q-tag">Q3</span> How do the provinces compare?</h2>
+        <p class="question-lead">The ranking gives the exact order for the map measure, with a note on how stable it is; the profile compares one province with the national mean in every subject.</p>
+        <div class="pair">
+          <section class="card" aria-labelledby="rank-title">
+            <div class="card-head">
+              <h3 id="rank-title" class="card-title">Province ranking</h3>
+              <button class="button ghost small table-toggle" data-view="rank" type="button">Table</button>
+            </div>
+            <p id="rank-subtitle" class="card-subtitle"></p>
+            <div id="rank" class="chart"></div>
+            <p id="rank-note" class="card-note"></p>
+            <div id="rank-table" class="table-view" hidden></div>
+          </section>
 
-    <div class="side">
-    <section class="card" aria-labelledby="detail-title">
-      <div class="card-head">
-        <h2 id="detail-title" class="card-title">Province profile</h2>
-        <button class="button ghost small table-toggle" data-view="detail" type="button">Table</button>
-      </div>
-      <p id="detail-subtitle" class="card-subtitle"></p>
-      <div id="detail-legend" class="legend"></div>
-      <div id="detail" class="chart"></div>
-      <div id="detail-table" class="table-view" hidden></div>
-    </section>
+          <section class="card" aria-labelledby="detail-title">
+            <div class="card-head">
+              <h3 id="detail-title" class="card-title">Province profile</h3>
+              <button class="button ghost small table-toggle" data-view="detail" type="button">Table</button>
+            </div>
+            <p id="detail-subtitle" class="card-subtitle"></p>
+            <div id="detail-legend" class="legend"></div>
+            <div id="detail" class="chart"></div>
+            <div id="detail-table" class="table-view" hidden></div>
+          </section>
+        </div>
+      </section>
 
-    <section class="card" aria-labelledby="corr-title">
-      <div class="card-head">
-        <h2 id="corr-title" class="card-title">How subjects go together</h2>
-        <button class="button ghost small table-toggle" data-view="corr" type="button">Table</button>
-      </div>
-      <p id="corr-subtitle" class="card-subtitle"></p>
-      <div id="corr-legend" class="legend"></div>
-      <div id="corr" class="chart"></div>
-      <p class="card-note">Each cell is the correlation between two subjects among candidates who sat both. Select a cell to switch the dashboard to that subject. Correlation describes candidates who chose both subjects, so it changes when the candidates choosing them change.</p>
-      <div id="corr-table" class="table-view" hidden></div>
-    </section>
+      <section id="more" class="question" aria-labelledby="more-title">
+        <h2 id="more-title" class="question-title"><span class="q-tag q-extra">+</span> Going further: how do subjects go together?</h2>
+        <p class="question-lead">Correlations between subjects help explain Q1 and Q3: under the new curriculum, who sits each pair of subjects changed.</p>
+        <section class="card" aria-labelledby="corr-title">
+          <div class="card-head">
+            <h3 id="corr-title" class="card-title">Correlation between subjects</h3>
+            <button class="button ghost small table-toggle" data-view="corr" type="button">Table</button>
+          </div>
+          <p id="corr-subtitle" class="card-subtitle"></p>
+          <div id="corr-legend" class="legend"></div>
+          <div id="corr" class="chart"></div>
+          <p class="card-note">Each cell is the correlation between two subjects among candidates who sat both. Select a cell to switch the dashboard to that subject. Correlation describes candidates who chose both subjects, so it changes when the candidates choosing them change.</p>
+          <div id="corr-table" class="table-view" hidden></div>
+        </section>
+      </section>
     </div>
   </main>
 

@@ -23,7 +23,7 @@ export function buildFindings(data) {
   if (meanChange) {
     const label = data.subjectLabel[meanChange.key];
     findings.push({
-      id: "mean-drop",
+      id: "mean-drop", question: "Q1",
       kicker: "Largest fall in a mean score",
       figure: `${f2(meanChange.a)} → ${f2(meanChange.b)}`,
       text: `${label}: the national mean fell from ${f2(meanChange.a)} in ${first} to ${f2(meanChange.b)} in ${second}, ` +
@@ -40,7 +40,7 @@ export function buildFindings(data) {
   if (turnout) {
     const label = data.subjectLabel[turnout.key];
     findings.push({
-      id: "turnout",
+      id: "turnout", question: "Q2",
       kicker: "Largest fall in candidates",
       figure: d3.format("+.0%")(turnout.b / turnout.a - 1),
       text: `${num(turnout.a)} candidates sat ${label} in ${first}, but only ${num(turnout.b)} in ${second}, ` +
@@ -56,7 +56,7 @@ export function buildFindings(data) {
     const prevYear = data.choiceYears.length > 1 ? data.choiceYears[0] : null;
     const prev = prevYear ? data.choice(prevYear, NATIONAL, top.combo) : null;
     findings.push({
-      id: "combo",
+      id: "combo", question: "Q2",
       kicker: `Most common electives, ${cy}`,
       figure: pct(top.pct),
       text: `${comboLabel(data, top.combo)} was the most common pair of electives in ${cy}` +
@@ -72,7 +72,7 @@ export function buildFindings(data) {
     const hi = d3.greatest(means, (p) => p.mean);
     const lo = d3.least(means, (p) => p.mean);
     findings.push({
-      id: "gap",
+      id: "gap", question: "Q3",
       kicker: `Provincial gap in Mathematics, ${latest}`,
       figure: `${f2(hi.mean - lo.mean)} points`,
       text: `The mean Mathematics score ranged from ${f2(lo.mean)} in ${lo.name} to ${f2(hi.mean)} in ${hi.name}.`,
@@ -87,7 +87,9 @@ export function createStory(data) {
   const cards = d3.select("#story-cards").selectAll("button").data(findings).join("button")
     .attr("type", "button").attr("class", "story-card")
     .on("click", (e, d) => setState({ ...d.patch, story: state.story === d.id ? null : d.id }));
-  cards.append("span").attr("class", "story-kicker").text((d) => d.kicker);
+  const kicker = cards.append("span").attr("class", "story-kicker");
+  kicker.append("span").attr("class", "q-tag").text((d) => d.question);
+  kicker.append("span").text((d) => d.kicker);
   cards.append("span").attr("class", "story-figure").text((d) => d.figure);
   cards.append("span").attr("class", "story-text").text((d) => d.text);
 
