@@ -20,4 +20,4 @@ The 2026 scores published in the TruongThuHa and duongtrongnguyen123 repositorie
 
 ## Official figures
 
-`data/raw/official_reference.csv` is for national figures published by the Ministry of Education and Training (for example the national mean in Mathematics each year). `scripts/verify.py` compares our numbers with every row in it. It is empty until the team enters figures with their sources.
+`data/raw/official_reference.csv` is for national figures published by the Ministry of Education and Training (for example the national mean in Mathematics each year). `scripts/verify.py` compares our numbers with every row in it. It holds the Ministry's Mathematics candidate counts and means for 2024–2026, as reported in the press, with their sources.

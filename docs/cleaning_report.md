@@ -29,4 +29,4 @@ The source files were already clean: the rules above changed no value in 2024–
 
 ## Checks after cleaning (`scripts/verify.py`)
 
-`0 FAIL, 1 WARN, 9 PASS`. The checks cover valid ranges, provinces adding up to the national count and mean, the 63 → 34 merge reproducing the 34-province figures, histograms adding up to candidate counts, elective combinations counting each candidate once, and the absence of personal fields. The one warning is that `data/raw/official_reference.csv` has no rows yet.
+`0 FAIL, 0 WARN, 15 PASS`. The checks cover valid ranges, provinces adding up to the national count and mean, the 63 → 34 merge reproducing the 34-province figures, histograms adding up to candidate counts, elective combinations counting each candidate once, and the absence of personal fields. Six further checks compare the national Mathematics candidate counts and means for 2024–2026 with the Ministry's published figures in `data/raw/official_reference.csv`.

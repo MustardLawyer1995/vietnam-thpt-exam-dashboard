@@ -32,7 +32,7 @@ python3 scripts/05_export_dashboard.py
 python3 scripts/verify.py
 ```
 
-`verify.py` must report `0 FAIL`. One warning is expected until `data/raw/official_reference.csv` is filled in with figures published by the Ministry of Education and Training.
+`verify.py` must report `0 FAIL`. It also compares the national Mathematics candidate counts and means for 2024–2026 with the Ministry of Education and Training's published figures in `data/raw/official_reference.csv` (currently `0 FAIL, 0 WARN, 15 PASS`).
 
 ### Tests
 
