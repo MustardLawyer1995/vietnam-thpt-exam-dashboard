@@ -42,20 +42,15 @@ pytest
 
 Part 1 runs steps 03 to 05 and `verify.py` on small synthetic files (no download needed); part 2 checks the committed files in `data/dashboard/`.
 
-### Report
-
-The report is `Final Report.docx` (Word). Figure 5.1, the pipeline flowchart, is drawn by `python3 scripts/make_pipeline_figure.py` (needs matplotlib).
-
 ## Project layout
 
 ```text
 index.html          page
 Final Report.docx   the report
 front/              dashboard code (see front/README.md)
-scripts/            data pipeline, steps 01 to 05, plus verify.py and make_pipeline_figure.py
+scripts/            data pipeline, steps 01 to 05, plus verify.py
 data/dashboard/     JSON and CSV files the dashboard reads
 data/raw, clean, processed/   pipeline stages
-docs/               figures used in the report
 tests/              pipeline tests
 archive/            first single-script version of the pipeline, kept for reference
 ```
