@@ -46,6 +46,8 @@ FONT = "Times New Roman"
 MONO = "Courier New"
 HEADER_FILL = "E7E6E6"
 PAGE_W = 6.5  # text width in inches (Letter minus two 1-inch margins)
+MAX_FIG_H = 4.3  # tallest figure in inches; taller screenshots are scaled down
+KEEP_TABLE_ROWS = 3  # tables up to this many rows (header included) are kept on one page
 
 REPO = "https://github.com/MustardLawyer1995/vietnam-thpt-exam-dashboard"
 SITE = "https://mustardlawyer1995.github.io/vietnam-thpt-exam-dashboard/"
@@ -293,12 +295,20 @@ class Report:
                     shade(cell, HEADER_FILL)
                 set_cell_margins(cell)
         fix_table_grid(t, widths)
+        keep_table_together(t)
         spacer = self.doc.add_paragraph()
         spacer.paragraph_format.space_after = Pt(4)
         spacer.paragraph_format.line_spacing = 1.0
         return t
 
-    def figure(self, path, caption, width=PAGE_W):
+    def figure(self, path, caption, width=PAGE_W, max_height=MAX_FIG_H):
+        """Insert a figure no taller than max_height inches, so it fits beside the text around it instead of
+        being pushed to the next page and leaving a gap."""
+        from PIL import Image
+
+        with Image.open(path) as im:
+            w, h = im.size
+        width = min(width, max_height * w / h)
         par = self.doc.add_paragraph(style="Figure Image")
         par.add_run().add_picture(str(path), width=Inches(width))
         self.p(caption, style="Figure Caption")
@@ -350,6 +360,24 @@ def add_field(par, instr, placeholder):
     r = par.add_run(placeholder)
     par._p.append(fld("end"))
     return r
+
+
+def keep_table_together(table):
+    """Avoid a table that breaks with one or two rows alone on a page. A short table is kept whole (every row is
+    kept with the next one); a longer one may break between rows, as in the reference report, with its header
+    repeated, but never leaving its header with one row, or its last row alone."""
+    rows = table.rows
+    n = len(rows)
+    # caption + header + first row never separate, and the last row never sits alone;
+    # anything in between may break naturally, so no half-empty page is left behind
+    keep = range(n - 1) if n <= KEEP_TABLE_ROWS else sorted({0, n - 2})
+    # repeat the header row when a long table continues on the next page
+    trPr = rows[0]._tr.get_or_add_trPr()
+    hdr = OxmlElement("w:tblHeader"); hdr.set(qn("w:val"), "true"); trPr.append(hdr)
+    for i in keep:
+        for cell in rows[i].cells:
+            for par in cell.paragraphs:
+                par.paragraph_format.keep_with_next = True
 
 
 def fix_table_grid(table, widths):
@@ -476,13 +504,10 @@ def chapter1(r: Report):
         "Mathematics, Literature and two electives of their choice instead of fixed subject blocks, and question "
         "formats changed. On 1 July 2025 the country also merged its 63 provinces into 34.")
     r.p("Public discussion of the results relies on a few headline numbers, such as the national mean or the "
-        "count of perfect scores. They cannot show a student, parent or teacher how a whole score distribution "
-        "moved, what students chose once they were allowed to choose, or how their province compares on a "
-        "consistent map. This project fills that gap with an interactive dashboard built on about 3.4 million "
-        "candidate-level records from 2024, 2025 and 2026.")
+        "count of perfect scores. They cannot show how a whole distribution moved, what students chose once "
+        "they could choose, or how a province compares. This project fills that gap with an interactive "
+        "dashboard built on about 3.4 million candidate-level records from 2024, 2025 and 2026.")
     r.h2("1.2 Research Questions")
-    r.p("The dashboard is built around three questions that a student, parent or teacher would ask after the "
-        "first exams under the new curriculum. Each view in the dashboard answers one of them.")
     r.numbered(["**Q1 – How did the score distributions change** from the last old-curriculum exam (2024) to the "
                 "first two new-curriculum exams (2025, 2026)?",
                 "**Q2 – Which electives did candidates choose**, and how did those choices differ between provinces?",
@@ -490,20 +515,16 @@ def chapter1(r: Report):
     r.h2("1.3 Scope")
     r.table("Table 1.1: Project scope", ["Item", "Value"], [
         ["Exam years", "2024 (2006 curriculum), 2025 and 2026 (2018 curriculum)"],
-        ["Geography", "34 provinces after the 2025 merger; 2024 and 2025 results re-aggregated from the 63 former provinces"],
+        ["Geography", "34 provinces after the 2025 merger; earlier years re-mapped from the 63 old ones"],
         ["Records", "3,401,604 candidates in total (1,061,605 / 1,131,136 / 1,208,863)"],
         ["Variables", "Scores of up to 13 subjects per year (0–10 scale), elective choices, province code"],
-        ["Target users", "Students, parents and teachers without a data background; journalists and education researchers"],
+        ["Target users", "Students, parents and teachers; journalists and education researchers"],
     ], [1.6, 4.9])
     r.h2("1.4 Project Overview")
     r.p("The dashboard opens with four key findings, each computed from the data when the page loads. Below "
         "them, one row of filters (year, subject, map measure) controls six linked views: a tile map of the 34 "
         "provinces, score distributions by year, elective combinations, a province ranking, a province profile "
-        "and a subject-correlation heatmap. All views share one state and update together, and every view can be "
-        "shared as a link. Without any click, a visitor can already read the headline: the national Mathematics "
-        "mean fell from 6.45 in 2024 to 4.78 in 2025; Biology lost 80% of its candidates once it became optional; "
-        "History + Geography is the most common pair of electives; and the gap between the highest and the lowest "
-        "province in Mathematics is about two points.")
+        "and a subject-correlation heatmap. All views share one state, and any view can be shared as a link.")
     r.bullets([f"Source code repository: {REPO}", f"Live dashboard: {SITE}"])
 
 
@@ -928,10 +949,7 @@ def chapter5(r: Report):
         "├── docs/                     inspection, cleaning, statistics, figures",
         "└── tests/test_pipeline.py    13 pipeline and output tests",
     ])
-    r.p("Figure 5.1 shows how the pipeline stages and the dashboard fit together.", align=WD_ALIGN_PARAGRAPH.CENTER)
-    r.landscape(True)
-    r.figure(FIG / "fig7_pipeline_flowchart.png", "Figure 5.1: Data pipeline, cross-functional flowchart", width=9.0)
-    r.landscape(False)
+    r.p("Figure 5.1, at the end of this chapter, shows how the pipeline stages and the dashboard fit together.")
     r.h2("5.2 Technology Stack")
     r.table("Table 5.1: Technology stack", ["Layer", "Technology", "Version", "Why chosen"], [
         ["Data collection", "Python requests; Git LFS pointers for SHA-256", "requests ≥ 2.31",
@@ -1014,6 +1032,9 @@ def chapter5(r: Report):
         "python -m pytest -q tests              # 13 tests",
     ])
     r.p("All settings (years, file names, subjects, score thresholds, folders) live in `scripts/config.py`.")
+    r.landscape(True)
+    r.figure(FIG / "fig7_pipeline_flowchart.png", "Figure 5.1: Data pipeline, cross-functional flowchart", width=9.0)
+    r.landscape(False)
 
 
 def chapter6(r: Report):
