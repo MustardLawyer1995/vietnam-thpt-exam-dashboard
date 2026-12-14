@@ -10,7 +10,7 @@ export const PROJECT = {
   university: "International University – VNU-HCM",
   school: "School of Computer Science and Engineering",
   group: "",      // e.g. "Group 5"
-  term: "",       // e.g. "Semester 1, 2026–2027"
+  term: "Semester 1, 2026–2027",
   lecturer: "Trần Thanh Tùng",
   // The author: { name: "Nguyen Van A", id: "ITITIU21001" }. Leave id empty to show the name only.
   // (A list, so that more members could be added; one entry is shown as "Author".)
