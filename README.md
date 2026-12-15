@@ -72,4 +72,4 @@ Exam scores: [sdgedfegw/du-lieu-diem-thi](https://github.com/sdgedfegw/du-lieu-d
 
 Province tables (`data/raw/province_codes_old63.csv`, `province_codes_new34.csv`): built by the team from the code list in the source README and the 2025 provincial merger. The source, the cleaning rules and the statistics are described in Chapter 2 of the report.
 
-Three analytical ideas (unusual provincial distributions, subject correlations, mean markers) were adapted from public Kaggle notebooks; see Section 3.4 of the report.
+Three analytical ideas (unusual provincial distributions, subject correlations, mean markers) were adapted from public Kaggle notebooks; see Section 4.2 of the report.
