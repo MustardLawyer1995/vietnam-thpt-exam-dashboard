@@ -47,7 +47,7 @@ Part 1 runs steps 03 to 05 and `verify.py` on small synthetic files (no download
 ```text
 index.html          page
 Final Report.docx   the report
-docs/               data_pipeline.drawio, source of Figure 5.1 (open in draw.io)
+docs/               data_pipeline.drawio, source of Figure 5.1 (open in draw.io); language_breakdown.png
 front/              dashboard code (see front/README.md)
 scripts/            data pipeline, steps 01 to 05, plus verify.py
 data/dashboard/     JSON and CSV files the dashboard reads
@@ -65,6 +65,21 @@ archive/            first single-script version of the pipeline, kept for refere
 | `05_export_dashboard.py` | `data/processed/` | `data/dashboard/` |
 
 Shared paths, subject lists and thresholds live in `scripts/config.py`.
+
+### Languages
+
+The code is split almost evenly between the Python pipeline and the JavaScript dashboard. The table counts non-blank lines (comments included) in the files under version control; the data files and the old code in `archive/` are left out.
+
+| Language | Used for | Files | Lines | Share |
+|---|---|---:|---:|---:|
+| JavaScript | dashboard views, shared state, URL sync (`front/js/`) | 19 | 1,227 | 43.6% |
+| Python | data pipeline, `verify.py` and tests (`scripts/`, `tests/`) | 8 | 1,202 | 42.8% |
+| CSS | page layout and chart styles (`front/css/`) | 5 | 191 | 6.8% |
+| HTML | page structure (`index.html`) | 1 | 157 | 5.6% |
+| YAML | GitHub Pages workflow (`.github/workflows/`) | 1 | 34 | 1.2% |
+| **Total** | | **34** | **2,811** | **100%** |
+
+![Source code by language](docs/language_breakdown.png)
 
 ## Data
 
