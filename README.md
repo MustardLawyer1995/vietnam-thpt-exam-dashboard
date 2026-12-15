@@ -47,6 +47,7 @@ Part 1 runs steps 03 to 05 and `verify.py` on small synthetic files (no download
 ```text
 index.html          page
 Final Report.docx   the report
+docs/               data_pipeline.drawio, source of Figure 5.1 (open in draw.io)
 front/              dashboard code (see front/README.md)
 scripts/            data pipeline, steps 01 to 05, plus verify.py
 data/dashboard/     JSON and CSV files the dashboard reads
