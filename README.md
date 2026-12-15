@@ -70,6 +70,6 @@ Shared paths, subject lists and thresholds live in `scripts/config.py`.
 
 Exam scores: [sdgedfegw/du-lieu-diem-thi](https://github.com/sdgedfegw/du-lieu-diem-thi) (MIT License), files `du_lieu_diem_thi_2024.csv`, `du-lieu-diem-thi-2025-ct2018.csv` and `du_lieu_diem_thi_2026.csv`. The raw files contain candidate numbers, so they are **not** in this repository; `scripts/01_collect_data.py` downloads them and checks their SHA-256 against the source. Every exported file is aggregated and contains no candidate number, name or date of birth.
 
-Province tables (`data/raw/province_codes_old63.csv`, `province_codes_new34.csv`): built by the team from the code list in the source README and the 2025 provincial merger. The source, the cleaning rules and the statistics are described in Chapter 2 of the report.
+Province tables (`data/raw/province_codes_old63.csv`, `province_codes_new34.csv`): built by the author from the code list in the source README and the 2025 provincial merger. The source, the cleaning rules and the statistics are described in Chapter 2 of the report.
 
 Three analytical ideas (unusual provincial distributions, subject correlations, mean markers) were adapted from public Kaggle notebooks; see Section 4.2 of the report.
