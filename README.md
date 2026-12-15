@@ -1,4 +1,4 @@
-# Before and After the New Curriculum
+# Vietnam THPT Exam Score Dashboard, 2024–2026
 
 **How did Vietnam's high-school graduation exam scores change when the 2018 curriculum arrived, and did the change look the same in every province?**
 

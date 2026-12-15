@@ -1,5 +1,4 @@
-"""
-Step 03 - Clean the raw files and aggregate Vietnam's national high-school graduation exam (THPT) scores
+"""Step 03 - Clean the raw files and aggregate Vietnam's national high-school graduation exam (THPT) scores
 into small JSON/CSV files for the D3 dashboard.
 
 Default scope: 2024-2026 = the last year of the 2006 curriculum (the "before the reform"

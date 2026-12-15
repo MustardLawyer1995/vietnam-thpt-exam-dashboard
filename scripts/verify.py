@@ -1,5 +1,4 @@
-"""
-verify.py - Independent checks on the files exported to data/dashboard/ by steps 03 to 05.
+"""verify.py - Independent checks on the files exported to data/dashboard/ by steps 03 to 05.
 
 Checks:
   1. Means and medians are in the valid range (subjects 0-10, blocks 0-30).
